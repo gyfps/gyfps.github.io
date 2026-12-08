@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls", "delegate_permission/common.get_login_creds"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.spotted.seeker",
+      "sha256_cert_fingerprints": ["BC:1F:57:42:F3:FB:EE:8E:0B:66:82:83:D2:10:CD:73:82:B6:06:88:2B:9C:09:29:6B:69:3A:A5:4D:67:3A:4A"]
+    }
+  }
+]
