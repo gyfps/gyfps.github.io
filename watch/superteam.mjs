@@ -56,7 +56,7 @@ const sources = {
     const j = await get('https://api.gib.work/explore');
     return (j.results ?? []).map((b) => ({
       key: b.id, title: `Gibwork: ${b.title}`.slice(0, 120), url: `https://app.gib.work/bounties/${b.id}`,
-      body: `${money(b.asset?.amount ?? b.amount ?? b.reward, b.asset?.symbol ?? b.token ?? '')} · ${b.type ?? 'bounty'}`,
+      body: `${money(((a) => (a >= 1e4 ? a / 10 ** (b.asset?.decimals ?? 6) : a))(Number(b.asset?.amount ?? b.amount ?? b.reward ?? 0)), b.asset?.symbol ?? b.token ?? '')} · ${b.type ?? 'bounty'}`,
     }));
   },
 };
@@ -81,6 +81,6 @@ for (const [name, fetchList] of Object.entries(sources)) {
     sent++;
   }
   console.log(`${name}: ${list.length} open, ${sent} new pushed${first ? ' (first run: recorded only)' : ''}`);
-  if (list[0]) console.log(`  e.g. ${list[0].title} | ${list[0].body}`);
+  for (const it of list) console.log(`  · ${it.title} | ${it.body}`);
 }
 await writeFile(seenPath, JSON.stringify(seenAll, null, 1) + '\n');
