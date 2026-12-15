@@ -1,32 +1,86 @@
-// Every few hours: lists Superteam Earn's open listings and pushes the new ones to an ntfy topic.
+// Every few hours: checks the places that pay prizes on Solana and pushes what is new to a private ntfy channel.
+// Sources: Superteam Earn, make.fun, the Solana Foundation's hackathons and Gibwork.
 import { readFile, writeFile } from 'node:fs/promises';
 
 const TOPIC = process.env.NTFY_TOPIC;
 const STOP = '2027-01-06T00:00:00+01:00'; // watch through 5 January
 if (Date.now() >= Date.parse(STOP)) { console.log('past the end date'); process.exit(0); }
 
-const res = await fetch('https://superteam.fun/api/listings?context=all&tab=all&status=open', { headers: { accept: 'application/json', 'user-agent': 'Mozilla/5.0' } });
-if (!res.ok) throw new Error(`Superteam ${res.status}`);
-const j = await res.json();
-const list = Array.isArray(j) ? j : (j.listings ?? j.data ?? []);
+const H = { 'user-agent': 'Mozilla/5.0', accept: 'application/json,text/html' };
+const get = async (url, as = 'json') => { const r = await fetch(url, { headers: H, signal: AbortSignal.timeout(30_000) }); if (!r.ok) throw new Error(`${url} ${r.status}`); return as === 'json' ? r.json() : r.text(); };
+const money = (x, t = 'USDC') => (x ? `${Number(x).toLocaleString('en-US')} ${t}` : 'premio sin indicar');
+const day = (d) => (d ? new Date(d).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', timeZone: 'Europe/Madrid' }) : '—');
+
+const sources = {
+  // Superteam Earn: open bounties, projects and hackathon tracks.
+  async superteam() {
+    const j = await get('https://superteam.fun/api/listings?context=all&tab=all&status=open');
+    const list = Array.isArray(j) ? j : (j.listings ?? j.data ?? []);
+    return list.filter((l) => l.slug).map((l) => ({
+      key: l.slug, title: `Superteam: ${l.title}`, url: `https://superteam.fun/earn/listing/${l.slug}`,
+      body: `${money(l.rewardAmount, l.token ?? '')} · cierra el ${day(l.deadline)} · ${l._count?.Submission ?? 0} entregas`,
+    }));
+  },
+  // make.fun: coding competitions paid in USDC on Solana, entered with a Solana keypair.
+  async makefun() {
+    const out = []; let cursor = '';
+    for (let page = 0; page < 10; page++) {
+      const j = await get(`https://make.fun/api/competitions?status=open${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`);
+      for (const c of j.items ?? []) {
+        if (c.status && !/open|active|live/i.test(c.status)) continue;
+        if (c.deadline && Date.parse(c.deadline) < Date.now()) continue;
+        if ((c.rewardAmount ?? 0) < 50) continue; // skip the $2 joke contests
+        out.push({ key: c.slug ?? c.id, title: `make.fun: ${c.title}`, url: `https://make.fun${c.url ?? `/bounty/${c.slug}`}`,
+          body: `${money(c.rewardAmount)} · cierra el ${day(c.deadline)} · ${c.submissionCount ?? 0} entradas` });
+      }
+      if (!j.next_cursor) break; cursor = j.next_cursor;
+    }
+    return out;
+  },
+  // Solana Foundation hackathons: a new hackathon, or one that changes status (scheduled, live) or prize.
+  async solana() {
+    const html = await get('https://hackathons.solana.com/hackathons', 'text');
+    const text = html.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    const out = [];
+    const re = /\b(SEEKING SPONSORS|SCHEDULED|LIVE|ACTIVE|OPEN|REGISTRATION OPEN|JUDGING|COMPLETED)\s+#\s*\S+\s+(.+?)\s+(\$[\d,]+(?:\s*\/\s*\$[\d,]+ goal)?)/g;
+    for (const m of text.matchAll(re)) {
+      const [, status, rest, prize] = m;
+      if (/COMPLETED|JUDGING/.test(status)) continue;
+      const title = rest.split(/ [A-Z][a-z]+ [a-z]/)[0].slice(0, 60).trim();
+      out.push({ key: `${title}|${status}|${prize}`, title: `Hackathon Solana: ${title}`, url: 'https://hackathons.solana.com/hackathons', body: `${status.toLowerCase()} · ${prize}` });
+    }
+    return out;
+  },
+  // Gibwork: Solana-native bounties paid in SPL tokens.
+  async gibwork() {
+    const j = await get('https://api.gib.work/explore');
+    return (j.results ?? []).map((b) => ({
+      key: b.id, title: `Gibwork: ${b.title}`.slice(0, 120), url: `https://app.gib.work/bounties/${b.id}`,
+      body: `${money(b.asset?.amount ?? b.amount ?? b.reward, b.asset?.symbol ?? b.token ?? '')} · ${b.type ?? 'bounty'}`,
+    }));
+  },
+};
+
 const seenPath = 'watch/seen.json';
-const seen = JSON.parse(await readFile(seenPath, 'utf8').catch(() => '{}'));
-const first = Object.keys(seen).length === 0;
-let sent = 0;
-for (const l of list) {
-  if (!l.slug || seen[l.slug]) continue;
-  seen[l.slug] = new Date().toISOString();
-  if (first) continue; // the first run only records what is already open
-  const prize = l.rewardAmount ? `${Number(l.rewardAmount).toLocaleString('en-US')} ${l.token ?? ''}`.trim() : 'premio variable';
-  const deadline = l.deadline ? new Date(l.deadline).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', timeZone: 'Europe/Madrid' }) : '—';
-  const subs = l._count?.Submission ?? 0;
-  const r = await fetch(`https://ntfy.sh/${TOPIC}`, {
-    method: 'POST',
-    headers: { Title: `Nuevo en Superteam: ${l.title}`.slice(0, 200), Click: `https://superteam.fun/earn/listing/${l.slug}`, Tags: 'moneybag' },
-    body: `${prize} · cierra el ${deadline} · ${subs} entregas · ${l.type ?? ''}`,
-  });
-  console.log(r.status, l.title);
-  sent++;
+const seenAll = JSON.parse(await readFile(seenPath, 'utf8').catch(() => '{}'));
+// The first version kept Superteam slugs at the top level.
+if (!seenAll.superteam && Object.keys(seenAll).length) { const old = { ...seenAll }; for (const k of Object.keys(seenAll)) delete seenAll[k]; seenAll.superteam = old; }
+
+for (const [name, fetchList] of Object.entries(sources)) {
+  let list;
+  try { list = await fetchList(); } catch (e) { console.log(`${name}: ${e.message}`); continue; }
+  const seen = (seenAll[name] ??= {});
+  const first = Object.keys(seen).length === 0;
+  let sent = 0;
+  for (const it of list) {
+    if (seen[it.key]) continue;
+    seen[it.key] = new Date().toISOString();
+    if (first) continue; // a source's first run only records what is already there
+    const r = await fetch(`https://ntfy.sh/${TOPIC}`, { method: 'POST', headers: { Title: it.title.slice(0, 200), Click: it.url, Tags: 'moneybag' }, body: it.body });
+    console.log(name, r.status, it.title);
+    sent++;
+  }
+  console.log(`${name}: ${list.length} open, ${sent} new pushed${first ? ' (first run: recorded only)' : ''}`);
+  if (list[0]) console.log(`  e.g. ${list[0].title} | ${list[0].body}`);
 }
-await writeFile(seenPath, JSON.stringify(seen, null, 1) + '\n');
-console.log(`${list.length} open, ${sent} new pushed${first ? ' (first run: recorded only)' : ''}`);
+await writeFile(seenPath, JSON.stringify(seenAll, null, 1) + '\n');
