@@ -29,9 +29,11 @@ const sources = {
       for (const c of j.items ?? []) {
         if (c.status && !/open|active|live/i.test(c.status)) continue;
         if (c.deadline && Date.parse(c.deadline) < Date.now()) continue;
-        if ((c.rewardAmount ?? 0) < 50) continue; // skip the $2 joke contests
+        // Only contests worth entering: free to enter and at least $200 for first place.
+        if (Number(c.entryFeeUsd ?? 0) > 0) continue;
+        if ((c.prizeBands?.[0]?.usd ?? c.rewardAmount ?? 0) < 200) continue;
         out.push({ key: c.slug ?? c.id, title: `make.fun: ${c.title}`, url: `https://make.fun${c.url ?? `/bounty/${c.slug}`}`,
-          body: `${money(c.rewardAmount)} · cierra el ${day(c.deadline)} · ${c.submissionCount ?? 0} entradas` });
+          body: `${money(c.rewardAmount)} (1º: $${c.prizeBands?.[0]?.usd ?? '?'}) · cierra el ${day(c.deadline)} · ${c.submissionCount ?? 0} entradas` });
       }
       if (!j.next_cursor) break; cursor = j.next_cursor;
     }
