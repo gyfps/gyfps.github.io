@@ -2,7 +2,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 const TOPIC = process.env.NTFY_TOPIC;
-const STOP = '2027-01-01T00:00:00+01:00'; // the submission credits expire on 1 January
+const STOP = '2027-01-06T00:00:00+01:00'; // watch through 5 January
 if (Date.now() >= Date.parse(STOP)) { console.log('past the end date'); process.exit(0); }
 
 const res = await fetch('https://superteam.fun/api/listings?context=all&tab=all&status=open', { headers: { accept: 'application/json', 'user-agent': 'Mozilla/5.0' } });
