@@ -1,13 +1,11 @@
-const H = { 'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131 Safari/537.36', accept: 'text/html,application/json' };
-const urls = process.argv.slice(2);
-for (const u of urls) {
-  try {
-    const r = await fetch(u, { headers: H });
-    const t = await r.text();
-    console.log(`### ${u} ${r.status} len=${t.length}`);
-    const i = t.search(/privacy/i);
-    const slugs = [...new Set(t.match(/\/hackathons\/[A-Za-z0-9-]+/g) || [])];
-    console.log('slugs', slugs.filter(s => /privacy|bnb/i.test(s)).join(' ') || slugs.slice(0, 40).join(' '));
-    if (i >= 0) console.log('ctx', t.slice(Math.max(0, i - 300), i + 600).replace(/\s+/g, ' '));
-  } catch (e) { console.log(`### ${u} ERR ${e.message}`); }
+const H = { 'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131 Safari/537.36', accept: 'text/html' };
+for (const u of process.argv.slice(2)) {
+  const t = await (await fetch(u, { headers: H })).text();
+  // Next.js flight data holds the hackathon object as escaped JSON; pull readable strings.
+  const flat = t.replace(/\\"/g, '"').replace(/\\n/g, '\n').replace(/\\u003c/g, '<').replace(/\\u003e/g, '>');
+  const keys = ['"name"', 'participants', 'members', 'projectCount', 'registrationCount', 'submission', 'judg', 'criteria', 'reward', 'prize', 'KYC', 'eligib', 'team', 'deadline'];
+  console.log('### len', t.length);
+  const text = flat.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  console.log('TEXT', text.slice(0, 6000));
+  for (const k of keys) { let i = -1, n = 0; while ((i = flat.indexOf(k, i + 1)) >= 0 && n < 3) { console.log(`[${k}]`, flat.slice(Math.max(0, i - 120), i + 380).replace(/\s+/g, ' ')); n++; } }
 }
