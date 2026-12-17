@@ -78,8 +78,17 @@ for (const [name, fetchList] of Object.entries(sources)) {
     if (seen[it.key]) continue;
     seen[it.key] = new Date().toISOString();
     if (first) continue; // a source's first run only records what is already there
-    const r = await fetch(`https://ntfy.sh/${TOPIC}`, { method: 'POST', headers: { Title: it.title.slice(0, 200), Click: it.url, Tags: 'moneybag' }, body: it.body });
-    console.log(name, r.status, it.title);
+    // JSON publishing keeps emoji and accents in titles (HTTP headers only take Latin-1)
+    try {
+      const r = await fetch('https://ntfy.sh/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ topic: TOPIC, title: it.title.slice(0, 200), message: it.body, click: it.url, tags: ['moneybag'] }),
+      });
+      console.log(name, r.status, it.title);
+    } catch (e) {
+      console.log(name, 'push failed', e.message, it.title);
+    }
     sent++;
   }
   console.log(`${name}: ${list.length} open, ${sent} new pushed${first ? ' (first run: recorded only)' : ''}`);
