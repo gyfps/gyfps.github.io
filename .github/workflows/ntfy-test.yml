@@ -1,0 +1,11 @@
+name: ntfy test
+# Sends one test notification to the watcher's ntfy channel.
+on:
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s -X POST https://ntfy.sh/ -H 'Content-Type: application/json' \
+            -d '{"topic":"edk-st-49b5068085feef3e","title":"Prueba ✅","message":"Mensaje de prueba del vigilante. Si lo ves, los avisos funcionan.","tags":["white_check_mark"]}'
