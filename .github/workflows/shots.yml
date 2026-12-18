@@ -1,0 +1,18 @@
+name: shots
+# Crawls a site with a headless browser and uploads screenshots plus a layout report.
+on:
+  workflow_dispatch:
+    inputs:
+      url: { required: true }
+      pages: { required: false, default: '25' }
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: node watch/shots.mjs "${{ inputs.url }}" "${{ inputs.pages }}"
+      - uses: actions/upload-artifact@v4
+        with: { name: shots, path: shots, retention-days: 7 }
