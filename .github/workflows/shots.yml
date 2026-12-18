@@ -1,5 +1,7 @@
 name: shots
 # Crawls a site with a headless browser and uploads screenshots plus a layout report.
+permissions:
+  contents: write
 on:
   workflow_dispatch:
     inputs:
@@ -14,5 +16,8 @@ jobs:
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
       - run: node watch/shots.mjs "${{ inputs.url }}" "${{ inputs.pages }}"
-      - uses: actions/upload-artifact@v4
-        with: { name: shots, path: shots, retention-days: 7 }
+      - name: Push results to the shots branch
+        run: |
+          cd shots && git init -q -b shots && git add -A
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "shots ${{ inputs.url }}"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" shots
