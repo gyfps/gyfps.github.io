@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gibwork Launch Day UX Bug Hunt — 16 UI findings by Edk</title>
+<title>Gibwork Launch Day UX Bug Hunt — 20 UI findings by Edk</title>
 <meta name="robots" content="noindex">
 <style>
   :root { --ink:#16201b; --muted:#5d6b64; --line:#dfe5e1; --bg:#f6f8f7; --red:#e2264d; --sev-h:#b42318; --sev-m:#b54708; --sev-l:#475467; }
@@ -42,12 +42,12 @@
 <body>
 <main>
 <h1>Gibwork Launch Day UX Bug Hunt — UI findings</h1>
-<p class="lede">16 distinct, reproducible UI issues in the Gibwork web app on a desktop browser. Each one lists the page, the steps, what looks wrong and an annotated screenshot. Only visual and interface issues are included: no feature requests, backend, wallet or performance items. All screenshots come from a fresh test account (“Edk”) and are unedited apart from the red annotations.</p>
+<p class="lede">20 distinct, reproducible UI issues in the Gibwork web app on a desktop browser. Each one lists the page, the steps, what looks wrong and an annotated screenshot. Only visual and interface issues are included: no feature requests, backend, wallet or performance items. All screenshots come from a fresh test account (“Edk”) and are unedited apart from the red annotations.</p>
 
 <div class="env">
   <div><b>Browser</b>Chrome 158 on macOS</div>
   <div><b>Main viewport</b>1440 × 650–706 CSS px, DPR 2</div>
-  <div><b>Also checked</b>1024 × 457 and 1022 × 642</div>
+  <div><b>Also checked</b>1024 × 457, 1022 × 642 and 1022 × 729</div>
   <div><b>Browser locale</b>es-ES (relevant to #2)</div>
   <div><b>Tested</b>18–19 Dec 2026, signed in</div>
   <div><b>Account</b>Fresh test account, no wallet</div>
@@ -77,12 +77,13 @@
 <h2>2. Money is formatted three different ways</h2>
 <div class="meta">Pages: feed <code>/</code>, bounty page <code>/bounty/0ca0bb53-fc14-4c0b-9d64-e9990671631a</code>, header search dropdown</div>
 <h3>Steps</h3>
-<ol><li>On the feed, the UX Bug Hunt shows <b>$100.00</b>.</li><li>Open it: the reward panel shows <b>$100,00</b> and Minimum Payout <b>$0,50</b>.</li><li>Type “bounty” in the header search: results show <b>12 USDC</b>, <b>25 USDC</b>.</li></ol>
+<ol><li>On the feed, the UX Bug Hunt shows <b>$100.00</b>.</li><li>Open it: the reward panel shows <b>$100,00</b> and Minimum Payout <b>$0,50</b>.</li><li>Type “bounty” in the header search: results show <b>12 USDC</b>, <b>25 USDC</b>.</li><li>Open Settings → Wallet: the balance reads <b>$0,00</b> and the line right under it reads <b>$0.00 earned so far</b>.</li></ol>
 <h3>What looks wrong</h3>
 <p>The same amount appears as “$100.00” and “$100,00” on two adjacent pages. The bounty page combines a hard-coded “$” with a locale decimal comma, which matches no real locale format. The search dropdown uses a “USDC” suffix without decimals.</p>
 <h3>Suggested fix</h3>
 <p class="fix">Format every amount with one helper, e.g. Intl.NumberFormat(&#x27;en-US&#x27;, {style:&#x27;currency&#x27;, currency:&#x27;USD&#x27;}), or always use “100.00 USDC”. Use the same helper on the feed, bounty page and search.</p>
 <figure><img src="img/02-currency.png" alt="Three currency formats" style="max-width:520px"></figure>
+<figure><img src="img/02-currency-wallet.png" alt="Wallet shows both formats on one card"><figcaption>Settings → Wallet (<code>/account/wallet</code>): both formats on the same card</figcaption></figure>
 </article>
 
 <article id="f3" data-sev="Medium" data-page="Settings → Profile">
@@ -159,15 +160,16 @@
 </article>
 
 <article id="f9" data-sev="Low" data-page="404">
-<h2>9. The 404 page drops the header but keeps the Messaging dock, and uses a black button</h2>
+<h2>9. Off-palette black: the 404 page (no header, black button) and sent-message bubbles</h2>
 <div class="meta">Page: any unknown route, e.g. <code>https://gib.work/settings</code></div>
 <h3>Steps</h3>
-<ol><li>Open <code>https://gib.work/settings</code> while signed in.</li></ol>
+<ol><li>Open <code>https://gib.work/settings</code> while signed in.</li><li>Send any direct message from Messages and look at your own bubble.</li></ol>
 <h3>What looks wrong</h3>
-<p>The logo, search, navigation and avatar disappear, but the floating Messaging dock is still shown. The primary “Go back” button is black, while every other primary button in the app is green.</p>
+<p>The logo, search, navigation and avatar disappear, but the floating Messaging dock is still shown. The primary “Go back” button is black, while every other primary button in the app is green. Sent chat bubbles use the same near-black instead of the brand green.</p>
 <h3>Suggested fix</h3>
 <p class="fix">Render the 404 inside the normal app layout (header included), or hide the dock there too. Use the green primary button style.</p>
 <figure><img src="img/09-404.png" alt="404 page"></figure>
+<figure><img src="img/09-black-bubble.png" alt="Black sent-message bubble"><figcaption><code>/messages</code>: your sent messages use a near-black bubble</figcaption></figure>
 </article>
 
 <article id="f10" data-sev="Low" data-page="Settings">
@@ -252,6 +254,54 @@
 <h3>Suggested fix</h3>
 <p class="fix">Reuse the same wallet-card component, with the same padding and heading size, in both sidebars.</p>
 <figure><img src="img/16-card-padding.png" alt="Card padding" style="max-width:420px"></figure>
+</article>
+
+<article id="f17" data-sev="Low" data-page="Search results, global header">
+<h2>17. The header and page jump 8 px sideways when a scrollbar appears</h2>
+<div class="meta">Page: <code>/search?q=bounty</code> (switch between the All and Bounties filters) · any page that becomes scrollable</div>
+<h3>Steps</h3>
+<ol><li>Search “bounty” and press Enter. The All view is long enough to scroll.</li><li>Click the Bounties filter. The page becomes short and the scrollbar disappears.</li></ol>
+<h3>What looks wrong</h3>
+<p>The avatar, the icons, “Post Bounty” and the result cards all move 8 px horizontally as the classic scrollbar appears and disappears, so the whole layout visibly jumps when switching filters.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Reserve the gutter on the root element: html { scrollbar-gutter: stable; }.</p>
+<figure><img src="img/17-scrollbar-shift.png" alt="Header shift"></figure>
+</article>
+
+<article id="f18" data-sev="Low" data-page="/bounty/&lt;id&gt;/application">
+<h2>18. The application page shows the raw status value “pending”</h2>
+<div class="meta">Page: <code>/bounty/0ca0bb53-fc14-4c0b-9d64-e9990671631a/application</code> after applying</div>
+<h3>Steps</h3>
+<ol><li>Apply to an application-required bounty, then open View application.</li></ol>
+<h3>What looks wrong</h3>
+<p>The card prints “Status: pending”, in lowercase plain text. The bounty page shows the same state as a styled “Pending” badge.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Reuse the status badge component, with the same label and casing, on the application page.</p>
+<figure><img src="img/18-status-raw.png" alt="Raw status"></figure>
+</article>
+
+<article id="f19" data-sev="Low" data-page="Share &amp; Earn card">
+<h2>19. The Share &amp; Earn link is cut in the middle even though the field has space</h2>
+<div class="meta">Pages: bounty application page and bounty page, Share &amp; Earn card (desktop, 1022 px viewport)</div>
+<h3>Steps</h3>
+<ol><li>Open View application on any bounty and scroll to Share &amp; Earn.</li></ol>
+<h3>What looks wrong</h3>
+<p>The URL is always shortened to “https://gib.work/bounty/....?ref=…”, with four dots, while about two thirds of the field stays empty. Users can’t see which bounty the link points to.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Truncate with CSS (text-overflow: ellipsis) based on the available width instead of a fixed character cut, and use a single “…” character.</p>
+<figure><img src="img/19-share-link.png" alt="Share link truncated"></figure>
+</article>
+
+<article id="f20" data-sev="Low" data-page="/search (Bounties filter)">
+<h2>20. The Bounties-only search view still shows “2 of 10”</h2>
+<div class="meta">Page: <code>/search?q=bounty</code> → Bounties filter</div>
+<h3>Steps</h3>
+<ol><li>Search “bounty”, press Enter and pick the Bounties filter.</li></ol>
+<h3>What looks wrong</h3>
+<p>After choosing to see only bounties, the card still shows the 2-item preview from the All view (“2 of 10”) with a View more button, leaving most of the page empty.</p>
+<h3>Suggested fix</h3>
+<p class="fix">When a single-type filter is active, list all results (or a full page of them) instead of the 2-item preview.</p>
+<figure><img src="img/20-filter-truncated.png" alt="Filter still truncated"></figure>
 </article>
 
 <footer>Report by Edk · Every finding reproduced by hand on 18–19 Dec 2026 · Full-resolution PNGs are in <code>/img</code>.</footer>
