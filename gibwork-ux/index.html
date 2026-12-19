@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gibwork Launch Day UX Bug Hunt — 16 UI findings by Edk</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --ink:#16201b; --muted:#5d6b64; --line:#dfe5e1; --bg:#f6f8f7; --red:#e2264d; --sev-h:#b42318; --sev-m:#b54708; --sev-l:#475467; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+  main { max-width:980px; margin:0 auto; padding:48px 24px 96px; }
+  h1 { font-size:30px; line-height:1.2; margin:0 0 8px; letter-spacing:-.01em; }
+  .lede { color:var(--muted); margin:0 0 28px; max-width:70ch; }
+  .env { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-bottom:28px; }
+  .env div { background:#fff; padding:12px 16px; font-size:14px; }
+  .env b { display:block; font-size:12px; color:var(--muted); font-weight:600; }
+  table.idx { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:14px; margin-bottom:48px; }
+  .idx th, .idx td { text-align:left; padding:9px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .idx th { font-size:12px; color:var(--muted); font-weight:600; background:#fbfcfb; }
+  .idx tr:last-child td { border-bottom:0; }
+  .idx a { color:var(--ink); }
+  .sev { font-size:12px; font-weight:700; padding:2px 8px; border-radius:99px; white-space:nowrap; }
+  .High { color:var(--sev-h); background:#fef3f2; } .Medium { color:var(--sev-m); background:#fffaeb; } .Low { color:var(--sev-l); background:#f2f4f7; }
+  article { background:#fff; border:1px solid var(--line); border-radius:12px; padding:24px 26px; margin:0 0 22px; }
+  article h2 { font-size:19px; margin:0 0 6px; line-height:1.3; }
+  .meta { font-size:13px; color:var(--muted); margin-bottom:14px; }
+  .meta code { background:#f2f4f3; padding:1px 6px; border-radius:4px; }
+  article h3 { font-size:13px; text-transform:none; color:var(--muted); margin:16px 0 4px; }
+  article p, article ol { margin:0 0 8px; }
+  article ol { padding-left:20px; }
+  figure { margin:14px 0 0; }
+  figure img { width:100%; height:auto; border:1px solid var(--line); border-radius:8px; display:block; }
+  figure + figure { margin-top:10px; }
+  figcaption { font-size:13px; color:var(--muted); margin-top:4px; }
+  .note { font-size:13px; color:var(--muted); }
+  footer { color:var(--muted); font-size:13px; margin-top:40px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Gibwork Launch Day UX Bug Hunt — UI findings</h1>
+<p class="lede">16 distinct, reproducible UI issues in the Gibwork web app on a desktop browser. Each one lists the page, the steps, what looks wrong and an annotated screenshot. Only visual and interface issues are included: no feature requests, backend, wallet or performance items. All screenshots come from a fresh test account (“Edk”) and are unedited apart from the red annotations.</p>
+
+<div class="env">
+  <div><b>Browser</b>Chrome 158 on macOS</div>
+  <div><b>Main viewport</b>1440 × 650–706 CSS px, DPR 2</div>
+  <div><b>Also checked</b>1024 × 457 and 1022 × 642</div>
+  <div><b>Browser locale</b>es-ES (relevant to #2)</div>
+  <div><b>Tested</b>18–19 Dec 2026, signed in</div>
+</div>
+
+<table class="idx">
+<thead><tr><th>#</th><th>Issue</th><th>Page</th><th>Severity</th></tr></thead>
+<tbody id="index"></tbody>
+</table>
+
+<article id="f1" data-sev="High" data-page="Global (bounty, settings, create, feed)">
+<h2>1. The floating “Messaging” dock covers buttons and content on several pages</h2>
+<div class="meta">Pages: <code>/hire</code> step 3, <code>/account/profile</code>, <code>/bounty/0ca0bb53-fc14-4c0b-9d64-e9990671631a</code>, <code>/</code> · fixed bottom-right dock</div>
+<h3>Steps</h3>
+<ol><li>Sign in and use a desktop window about 1440 × 790 (viewport ≈ 650–706 px tall).</li><li>Open Post Bounty, add a title and description, go to step 3 (Payment).</li><li>Open Settings → Profile without scrolling.</li><li>Open the UX Bug Hunt bounty page.</li><li>Resize to 1024 px wide and open the feed.</li></ol>
+<h3>What looks wrong</h3>
+<p>The dock is fixed to the bottom-right corner and the page has no bottom padding for it, so it sits on top of whatever reaches that corner: the primary <b>Pay with Card</b> button, <b>Save Changes</b>, the approval-odds bar and its “0 approved · 11 rejected” label, and the <b>Google Play</b> button in the wallet card.</p>
+<figure><img src="img/01-messaging-dock.png" alt="Messaging dock overlapping content on four pages"></figure>
+<figure><img src="img/01-messaging-dock-full.png" alt="Create bounty step 3, full view"><figcaption>Full view of the step 3 case</figcaption></figure>
+</article>
+
+<article id="f2" data-sev="High" data-page="/, /bounty/&lt;id&gt;, search">
+<h2>2. Money is formatted three different ways</h2>
+<div class="meta">Pages: feed <code>/</code>, bounty page <code>/bounty/0ca0bb53-fc14-4c0b-9d64-e9990671631a</code>, header search dropdown</div>
+<h3>Steps</h3>
+<ol><li>On the feed, the UX Bug Hunt shows <b>$100.00</b>.</li><li>Open it: the reward panel shows <b>$100,00</b> and Minimum Payout <b>$0,50</b>.</li><li>Type “bounty” in the header search: results show <b>12 USDC</b>, <b>25 USDC</b>.</li></ol>
+<h3>What looks wrong</h3>
+<p>The same amount appears as “$100.00” and “$100,00” on two adjacent pages. The bounty page combines a hard-coded “$” with a locale decimal comma, which matches no real locale format. The search dropdown uses a “USDC” suffix without decimals.</p>
+<figure><img src="img/02-currency.png" alt="Three currency formats" style="max-width:520px"></figure>
+</article>
+
+<article id="f3" data-sev="Medium" data-page="Settings → Profile">
+<h2>3. The Name field shows a red error on first load — even for the name Gibwork created</h2>
+<div class="meta">Page: <code>/account/profile</code></div>
+<h3>Steps</h3>
+<ol><li>Sign up with an email address (the account gets the email handle as its name, e.g. “edkbuilds7319”).</li><li>Open Settings → Profile without typing anything.</li><li>Optionally type a name with accents, such as “José Núñez”.</li></ol>
+<h3>What looks wrong</h3>
+<p>The Name field is outlined in red with “Name can only contain letters, spaces, dots, hyphens, and apostrophes” before the user has touched it, because the default name contains digits. Accented letters (é, ú, ñ) also trigger the error, although they are letters.</p>
+<figure><img src="img/03-name-default.png" alt="Error on first load"><figcaption>On first load, untouched</figcaption></figure>
+<figure><img src="img/03-name-accents.png" alt="Accented name rejected"><figcaption>Accented name (typed, not saved)</figcaption></figure>
+</article>
+
+<article id="f4" data-sev="Medium" data-page="/hire → step 3">
+<h2>4. Step 3 of Post Bounty shows only a full-width “Back” in the step bar</h2>
+<div class="meta">Page: <code>/hire</code> (redirects to <code>/create</code>), step 3 of 3</div>
+<h3>Steps</h3>
+<ol><li>Post Bounty → add title and description → Next → Next.</li></ol>
+<h3>What looks wrong</h3>
+<p>In steps 1–2 the bar holds Back + Next side by side. In step 3 the primary action leaves the bar and “Back” stretches across the full width, so going back becomes the most prominent action. The real CTA is further down the sidebar, where the Messaging dock covers it (#1).</p>
+<figure><img src="img/04-step3-row.png" alt="Step 3 action bar"></figure>
+</article>
+
+<article id="f5" data-sev="Medium" data-page="/ (feed) at 1022 px">
+<h2>5. Below 1024 px the green “+” button covers the reward column of the last card</h2>
+<div class="meta">Page: <code>/</code> · desktop window narrower than 1024 px (e.g. Chrome with a side panel open), viewport height ≈ 440 px</div>
+<h3>Steps</h3>
+<ol><li>Make the browser viewport 1022 px wide and about 440 px tall.</li><li>Open the feed and look at the last card.</li></ol>
+<h3>What looks wrong</h3>
+<p>The floating “+” button sits on top of “13 days left” and the card’s right edge. The list has no bottom padding, so the text stays covered.</p>
+<figure><img src="img/05-fab-1022.png" alt="FAB overlap"></figure>
+</article>
+
+<article id="f6" data-sev="Low" data-page="Header search">
+<h2>6. Search dropdown: twice as wide as the input, mixed subtitles, last row cut in half</h2>
+<div class="meta">Page: any page · header search, query “bounty”</div>
+<h3>Steps</h3>
+<ol><li>Type “bounty” in “Search people and bounties”.</li></ol>
+<h3>What looks wrong</h3>
+<p>The input is 288 px wide but the dropdown is about 575 px, so its right edge lines up with nothing in the header. Some people rows show “@handle” as the subtitle and others a free-text bio. The third bounty row is cut through its subtitle by the footer divider, with no fade or scroll hint.</p>
+<figure><img src="img/06-search-dropdown.png" alt="Search dropdown"></figure>
+</article>
+
+<article id="f7" data-sev="Low" data-page="Header search">
+<h2>7. Search input shows Chrome’s default blue “×” clear icon</h2>
+<div class="meta">Page: any page · header search</div>
+<h3>Steps</h3>
+<ol><li>Type anything in the header search.</li></ol>
+<h3>What looks wrong</h3>
+<p>The native WebKit cancel button appears in Chrome blue. It isn’t styled and doesn’t match the app’s grey and green palette.</p>
+<figure><img src="img/07-search-clear.png" alt="Native clear icon" style="max-width:600px"></figure>
+</article>
+
+<article id="f8" data-sev="Low" data-page="/messages">
+<h2>8. The Messages empty state contradicts itself</h2>
+<div class="meta">Page: <code>/messages</code> with no conversations</div>
+<h3>Steps</h3>
+<ol><li>Open Messages on an account without conversations.</li></ol>
+<h3>What looks wrong</h3>
+<p>The list says “No messages yet”, while the large panel says “Select a conversation — Open any thread on the left…”, pointing to threads that don’t exist.</p>
+<figure><img src="img/08-messages-empty.png" alt="Messages empty state"></figure>
+</article>
+
+<article id="f9" data-sev="Low" data-page="404">
+<h2>9. The 404 page drops the header but keeps the Messaging dock, and uses a black button</h2>
+<div class="meta">Page: any unknown route, e.g. <code>https://gib.work/settings</code></div>
+<h3>Steps</h3>
+<ol><li>Open <code>https://gib.work/settings</code> while signed in.</li></ol>
+<h3>What looks wrong</h3>
+<p>The logo, search, navigation and avatar disappear, but the floating Messaging dock is still shown. The primary “Go back” button is black, while every other primary button in the app is green.</p>
+<figure><img src="img/09-404.png" alt="404 page"></figure>
+</article>
+
+<article id="f10" data-sev="Low" data-page="Settings">
+<h2>10. Settings pages start 36 px lower than every other page</h2>
+<div class="meta">Pages: <code>/account/*</code> vs feed, bounty, create, messages</div>
+<h3>Steps</h3>
+<ol><li>Open the feed: the content starts 16 px below the header.</li><li>Open Settings: the content starts 52 px below the header.</li></ol>
+<h3>What looks wrong</h3>
+<p>The top spacing is inconsistent, so the layout jumps down when you enter Settings.</p>
+<figure><img src="img/10-settings-offset.png" alt="Top offset comparison"></figure>
+</article>
+
+<article id="f11" data-sev="Low" data-page="/ (feed)">
+<h2>11. Feed card meta mixes capitalisation and uses two badge colours</h2>
+<div class="meta">Page: <code>/</code></div>
+<h3>Steps</h3>
+<ol><li>Compare the meta line of the @basis and @gibwork cards.</li></ol>
+<h3>What looks wrong</h3>
+<p>“No application required” is in sentence case, while “Application Required” is in Title Case. The verified badge is green for @basis and purple for @gibwork, and nothing explains the difference.</p>
+<figure><img src="img/11-feed-labels.png" alt="Feed labels"></figure>
+</article>
+
+<article id="f12" data-sev="Low" data-page="/bounty/&lt;id&gt; comments">
+<h2>12. Right-to-left comments are rendered left-aligned</h2>
+<div class="meta">Page: <code>/bounty/0ca0bb53-fc14-4c0b-9d64-e9990671631a</code> → Comments</div>
+<h3>Steps</h3>
+<ol><li>Scroll to the comment by slymyfrhad30 (Persian text).</li></ol>
+<h3>What looks wrong</h3>
+<p>The comment body has computed <code>direction: ltr</code> and no <code>dir="auto"</code>, so the RTL text is left-aligned. Longer RTL comments that mix in numbers or punctuation will display in the wrong order.</p>
+<figure><img src="img/12-rtl-comment.png" alt="RTL comment"></figure>
+</article>
+
+<article id="f13" data-sev="Low" data-page="/hire → step 3">
+<h2>13. The card payment option is spelled four different ways</h2>
+<div class="meta">Page: Post Bounty, step 3, Payment Method</div>
+<h3>Steps</h3>
+<ol><li>Open the Payment Method dropdown in step 3.</li></ol>
+<h3>What looks wrong</h3>
+<p>The same option appears as “Card (Stripe)” (selected value), “Pay with card” (menu, lowercase) and “Pay with Card” (button, capitalised). The crypto option reads “Pay with Crypto (USDC)”, but once selected it is shown as “Crypto … USDC”.</p>
+<figure><img src="img/13-payment-labels.png" alt="Payment method labels"></figure>
+</article>
+
+<article id="f14" data-sev="Low" data-page="Sidebar footer (feed, bounty, create)">
+<h2>14. In the sidebar footer, “Support” wraps onto a line of its own</h2>
+<div class="meta">Pages: any page with the right sidebar at 1440 px</div>
+<h3>Steps</h3>
+<ol><li>Look at the links under the right sidebar.</li></ol>
+<h3>What looks wrong</h3>
+<p>The first row of links overflows, leaving “Support” alone on a second line between two full rows. The footer ends up with three uneven rows.</p>
+<figure><img src="img/14-footer-wrap.png" alt="Footer wrap" style="max-width:420px"></figure>
+</article>
+
+<article id="f15" data-sev="Low" data-page="/hire step 1 → 2">
+<h2>15. Back / Next jump down 4 px between step 1 and step 2</h2>
+<div class="meta">Page: Post Bounty, step bar in the right sidebar</div>
+<h3>Steps</h3>
+<ol><li>On step 1, note the button position, then click Next.</li></ol>
+<h3>What looks wrong</h3>
+<p>The step 2 subtitle wraps to two lines, which pushes the progress bar and the buttons down.</p>
+<figure><img src="img/15-step-shift.png" alt="Step bar shift"></figure>
+</article>
+
+<article id="f16" data-sev="Low" data-page="Sidebar wallet card">
+<h2>16. The same “You need a wallet” card has different padding on different pages</h2>
+<div class="meta">Pages: feed <code>/</code> vs bounty page</div>
+<h3>Steps</h3>
+<ol><li>Compare the wallet card in the feed sidebar with the one on any bounty page.</li></ol>
+<h3>What looks wrong</h3>
+<p>The text is inset 12 px from the card edge on the feed and 20 px on the bounty page, and the heading size differs. The component doesn’t look the same in both places.</p>
+<figure><img src="img/16-card-padding.png" alt="Card padding" style="max-width:420px"></figure>
+</article>
+
+<footer>Report by Edk · Every finding reproduced by hand on 18–19 Dec 2026 · Full-resolution PNGs are in <code>/img</code>.</footer>
+</main>
+<script>
+  const tb = document.getElementById('index');
+  document.querySelectorAll('article').forEach(a => {
+    const tr = document.createElement('tr');
+    const t = a.querySelector('h2').textContent.replace(/^\d+\.\s*/, '');
+    tr.innerHTML = `<td>${a.id.slice(1)}</td><td><a href="#${a.id}"></a></td><td>${a.dataset.page}</td><td><span class="sev ${a.dataset.sev}">${a.dataset.sev}</span></td>`;
+    tr.querySelector('a').textContent = t;
+    tb.appendChild(tr);
+  });
+</script>
+</body>
+</html>
