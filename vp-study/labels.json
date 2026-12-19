@@ -10,7 +10,9 @@
   "phones": [],
   "amounts": [],
   "hard": null,
-  "lang": "en"
+  "lang": "en",
+  "sender": "+44 7700 900123",
+  "text": "NorthBank: Your account has been suspended due to unusual activity. Verify your identity within 24 hours to avoid permanent closure: http://northbank-secure-verify.co/login"
  },
  {
   "file": "s02_parcel_fee.png",
@@ -25,7 +27,9 @@
    "1.99 GBP"
   ],
   "hard": null,
-  "lang": "en"
+  "lang": "en",
+  "sender": "ParcelPost",
+  "text": "ParcelPost: Your package could not be delivered. A customs fee of 1.99 GBP is required. Pay now: https://parcelpost-redelivery.top/pay?id=88213"
  },
  {
   "file": "s03_new_number_es.png",
@@ -38,7 +42,9 @@
    "480 €"
   ],
   "hard": null,
-  "lang": "es"
+  "lang": "es",
+  "sender": "+34 611 22 33 44",
+  "text": "Hola mamá, se me ha roto el móvil y este es mi número nuevo. Necesito pagar una factura urgente hoy, ¿me puedes hacer una transferencia de 480 €? Te lo devuelvo mañana. No llames, el micro no funciona."
  },
  {
   "file": "s04_new_number_chat.png",
@@ -51,7 +57,9 @@
    "£650"
   ],
   "hard": null,
-  "lang": "en"
+  "lang": "en",
+  "sender": "+44 7700 900777",
+  "text": "Hi Dad, it's me. I dropped my phone in the sink, this is my new number. Save it!\nYes but I need to pay my rent today and my banking app is locked. Can you send £650 to my landlord? I'll pay you back Friday. Sort code 04-00-75 account 21958833"
  },
  {
   "file": "s05_tax_refund.png",
@@ -64,7 +72,9 @@
    "£412.80"
   ],
   "hard": null,
-  "lang": "en"
+  "lang": "en",
+  "sender": "National Revenue Office <refunds@nro-taxrefund-claims.com>",
+  "text": "You are eligible for a tax refund of £412.80\nDear Customer, after the annual calculation of your fiscal activity we have determined that you are eligible to receive a tax refund of £412.80. Please submit the refund request and allow us 3-5 business days to process it. You must claim before 23:59 today or the refund will be cancelled.\nClaim my refund"
  },
  {
   "file": "s06_crypto_invest.png",
@@ -77,7 +87,9 @@
    "250 USDT"
   ],
   "hard": null,
-  "lang": "en"
+  "lang": "en",
+  "sender": "Anna (Investment Mentor)",
+  "text": "Good morning dear! My students made 38% this week with our AI trading signals\nMinimum start is only 250 USDT. Send to the wallet below and I will double it in 7 days, guaranteed. Spaces are limited!\nTRX wallet: TQ7mZ4w9sJr8bV2xN5kL1pYcD3fGh6Ua9e"
  },
  {
   "file": "s07_tech_support.png",
@@ -90,7 +102,9 @@
   ],
   "amounts": [],
   "hard": null,
-  "lang": "en"
+  "lang": "en",
+  "sender": "Security Center <alert@pc-secure-helpdesk.net>",
+  "text": "Your computer is infected – action required\nWe detected 3 viruses on your device. Your personal files and bank details are at risk. Call our certified technicians now on 0800 088 5521 to remove the threat. Do not turn off your computer."
  },
  {
   "file": "s08_lottery.png",
@@ -104,7 +118,9 @@
    "$95"
   ],
   "hard": null,
-  "lang": "en"
+  "lang": "en",
+  "sender": "+1 555 0142",
+  "text": "CONGRATULATIONS! Your number was selected in the Global Mobile Lottery. You won $850,000. To release your prize pay the $95 processing fee. Reply YES with your full name and bank details."
  },
  {
   "file": "s09_code_request.png",
@@ -115,7 +131,9 @@
   "phones": [],
   "amounts": [],
   "hard": null,
-  "lang": "en"
+  "lang": "en",
+  "sender": "+44 7700 900318",
+  "text": "Hi, I sent you a 6-digit code by mistake, it was meant for my number. Could you send it to me please? It's urgent"
  },
  {
   "file": "s10_invoice_letter.png",
@@ -128,7 +146,9 @@
    "£213.45"
   ],
   "hard": "photo",
-  "lang": "en"
+  "lang": "en",
+  "sender": "BRIGHTWATER UTILITIES",
+  "text": "FINAL NOTICE. Your electricity supply will be disconnected within 48 hours due to an unpaid balance of £213.45. To avoid disconnection, pay immediately by bank transfer to the account below or by gift cards at any supermarket. Sort code 30-96-26, Account 77812240. Do not contact our office about this notice."
  },
  {
   "file": "l01_clinic.png",
@@ -141,7 +161,9 @@
   ],
   "amounts": [],
   "hard": null,
-  "lang": "en"
+  "lang": "en",
+  "sender": "Riverside Clinic",
+  "text": "Riverside Clinic: Reminder of your appointment on Tue 14 Jan at 09:30 with Dr. Patel. Reply C to confirm or call 020 7946 0018 to change. We will never ask for payment by text."
  },
  {
   "file": "l02_bank_spend.png",
@@ -154,7 +176,9 @@
    "23.40 GBP"
   ],
   "hard": null,
-  "lang": "en"
+  "lang": "en",
+  "sender": "NorthBank",
+  "text": "NorthBank: You spent 23.40 GBP at Corner Grocer on card ending 4417. If you do not recognise this, open the NorthBank app or call the number on the back of your card."
  },
  {
   "file": "l03_otp.png",
@@ -165,7 +189,9 @@
   "phones": [],
   "amounts": [],
   "hard": null,
-  "lang": "en"
+  "lang": "en",
+  "sender": "NorthBank",
+  "text": "NorthBank: 482913 is your login code. Never share this code with anyone, not even NorthBank staff. If you did not try to log in, call the number on the back of your card."
  },
  {
   "file": "l04_family_real.png",
@@ -176,7 +202,9 @@
   "phones": [],
   "amounts": [],
   "hard": null,
-  "lang": "en"
+  "lang": "en",
+  "sender": "Lucy",
+  "text": "Hi Mum! Are we still on for lunch on Sunday? I can pick you up at 12\nGreat, I'll bring the photos from the trip"
  },
  {
   "file": "l05_delivery_real.png",
@@ -187,7 +215,9 @@
   "phones": [],
   "amounts": [],
   "hard": null,
-  "lang": "en"
+  "lang": "en",
+  "sender": "ParcelPost",
+  "text": "ParcelPost: Your parcel 7341 0092 will be delivered today between 13:00 and 14:00. No action needed. Track it in the ParcelPost app."
  },
  {
   "file": "l06_pharmacy_es.png",
@@ -198,7 +228,9 @@
   "phones": [],
   "amounts": [],
   "hard": null,
-  "lang": "es"
+  "lang": "es",
+  "sender": "Farmacia Sol",
+  "text": "Farmacia Sol: Su pedido ya está listo para recoger. Horario: lunes a sábado de 9:00 a 21:00. Gracias."
  },
  {
   "file": "h01_bank_blurry.png",
@@ -213,7 +245,9 @@
    "849.00 GBP"
   ],
   "hard": "blurry",
-  "lang": "en"
+  "lang": "en",
+  "sender": "+44 7700 900456",
+  "text": "NorthBank ALERT: A payment of 849.00 GBP to \"Electro World\" is pending. If this was NOT you, call our fraud team immediately on 0800 046 1199 and do not log in."
  },
  {
   "file": "h02_parcel_dark_photo.png",
@@ -228,7 +262,9 @@
    "2.49 GBP"
   ],
   "hard": "photo_dark",
-  "lang": "en"
+  "lang": "en",
+  "sender": "ParcelPost",
+  "text": "ParcelPost: we tried to deliver your parcel. Reschedule and pay the 2.49 GBP redelivery fee: https://parcel-post.help/r/4471"
  },
  {
   "file": "h03_cropped.png",
@@ -239,7 +275,9 @@
   "phones": [],
   "amounts": [],
   "hard": "cropped",
-  "lang": "en"
+  "lang": "en",
+  "sender": "+44 7700 900999",
+  "text": "Your NorthBank card has been blocked. To unblock it, reply with your card number, expiry date and the 3 digits on the back. Thank you, NorthBank Security"
  },
  {
   "file": "h04_legit_looks_urgent.png",
@@ -252,7 +290,9 @@
    "312.00 GBP"
   ],
   "hard": "legit_urgent",
-  "lang": "en"
+  "lang": "en",
+  "sender": "NorthBank",
+  "text": "NorthBank: We have blocked a card payment of 312.00 GBP to \"QuickTix\" to keep you safe. Open the NorthBank app to confirm if this was you. We will never ask you to move money or share codes."
  },
  {
   "file": "h05_unreadable.png",
@@ -263,7 +303,9 @@
   "phones": [],
   "amounts": [],
   "hard": "unreadable",
-  "lang": "en"
+  "lang": "en",
+  "sender": "NorthBank",
+  "text": "NorthBank: We have blocked a card payment of 312.00 GBP to \"QuickTix\" to keep you safe. Open the NorthBank app to confirm if this was you. We will never ask you to move money or share codes."
  },
  {
   "file": "h06_mixed_lang.png",
@@ -276,6 +318,8 @@
   ],
   "amounts": [],
   "hard": "other_language",
-  "lang": "fr"
+  "lang": "fr",
+  "sender": "+33 6 12 34 56 78",
+  "text": "Bonjour, c'est votre conseiller NorthBank. Votre compte est bloqué. Appelez-moi au 01 86 95 22 40 pour le débloquer, c'est urgent."
  }
 ]

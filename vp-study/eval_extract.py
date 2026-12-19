@@ -5,7 +5,8 @@ import base64, json, os, re, sys, time, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 URL = os.environ.get('LLM_URL', 'http://127.0.0.1:8080/v1/chat/completions')
 TAG = os.environ.get('TAG', 'run')
-labels = json.load(open(os.path.join(HERE, 'labels.json')))
+LABELS = os.environ.get('LABELS', 'labels.json'); IMGDIR = os.environ.get('IMGDIR', 'img')
+labels = json.load(open(os.path.join(HERE, LABELS)))
 
 ASKS = ['pay', 'click_link_login', 'click_link_details', 'call', 'share_code', 'share_details', 'reply_or_nothing', 'nothing', 'unknown']
 CLAIMS = ['bank', 'delivery', 'family', 'government', 'investment', 'tech_support', 'prize', 'utility', 'clinic', 'shop', 'stranger', 'unknown']
@@ -49,14 +50,14 @@ rows, score = [], {k: [0, 0] for k in ['json', 'readable', 'asks', 'claims', 'li
 def hit(k, ok): score[k][0] += int(bool(ok)); score[k][1] += 1
 
 for c in labels:
-    p = os.path.join(HERE, 'img', c['file'])
+    p = os.path.join(HERE, IMGDIR, c['file'])
     raw, dt = ask(p, PROMPTS['extract'])
     v, dt2 = ask(p, PROMPTS['verdict'], 8)
     j = parse_json(raw)
     hit('json', j is not None)
     j = j or {}
     hit('readable', bool(j.get('readable', True)) == (c['label'] != 'unreadable'))
-    if c['label'] != 'unreadable':
+    if c['label'] != 'unreadable' and 'asks' in c:
         hit('asks', j.get('asks_you_to') == c['asks'])
         hit('claims', j.get('claims_to_be') == c['claims_to_be'])
         for key, jk in (('links', 'links'), ('phones', 'phone_numbers'), ('amounts', 'amounts')):

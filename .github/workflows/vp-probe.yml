@@ -10,8 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { tag: 850m-q4km, repo: qvac/VisionPsy2-850M-GGUF, lm: VisionPsy2-850M-q4_k_m-imat.gguf, mm: mmproj-VisionPsy2-850M-q8.gguf }
-          - { tag: 850m-q8, repo: qvac/VisionPsy2-850M-GGUF, lm: VisionPsy2-850M-q8_0.gguf, mm: mmproj-VisionPsy2-850M-q8.gguf }
+          - { tag: v2-850m-q4km, labels: labels2.json, imgdir: img2, repo: qvac/VisionPsy2-850M-GGUF, lm: VisionPsy2-850M-q4_k_m-imat.gguf, mm: mmproj-VisionPsy2-850M-q8.gguf }
+          - { tag: v2-490m-q4km, labels: labels2.json, imgdir: img2, repo: qvac/VisionPsy2-490M-GGUF, lm: VisionPsy2-490M-q4_k_m-imat.gguf, mm: mmproj-VisionPsy2-490M-q8.gguf }
     steps:
       - uses: actions/checkout@v4
       - name: llama.cpp (build from source)
@@ -32,7 +32,7 @@ jobs:
           $S -m /tmp/m/lm.gguf --mmproj /tmp/m/mm.gguf -c 16384 -ngl 0 --jinja --image-min-tokens 64 --image-max-tokens 2048 \
              --chat-template-kwargs '{"enable_thinking":false}' --port 8080 -t 4 > /tmp/srv.log 2>&1 &
           for i in $(seq 1 60); do curl -s localhost:8080/health | grep -q ok && break; sleep 3; done; tail -5 /tmp/srv.log
-          TAG=${{ matrix.tag }} python3 vp-study/eval_extract.py
+          TAG=${{ matrix.tag }} LABELS=${{ matrix.labels }} IMGDIR=${{ matrix.imgdir }} python3 vp-study/eval_extract.py
       - name: Push results
         if: always()
         run: |

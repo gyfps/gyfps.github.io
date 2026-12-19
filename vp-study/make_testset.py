@@ -23,6 +23,7 @@ def wrap(d, text, font, width):
     return out
 
 def sms(sender, body, dark=False, time='10:42'):
+    LAST.update(sender=sender, text=body)
     W, H = 750, 1334
     bg, top, bub, ink, sub = ((0, 0, 0), (22, 22, 24), (38, 38, 41), (235, 235, 240), (140, 140, 148)) if dark else ((255, 255, 255), (248, 248, 250), (233, 233, 235), (10, 10, 10), (120, 120, 128))
     im = Image.new('RGB', (W, H), bg); d = ImageDraw.Draw(im)
@@ -38,6 +39,7 @@ def sms(sender, body, dark=False, time='10:42'):
     return im
 
 def chat(name, msgs, time='19:05'):
+    LAST.update(sender=name, text='\n'.join(t for w, t in msgs if w == 'them'))
     # a generic green-header messenger
     W, H = 750, 1334
     im = Image.new('RGB', (W, H), (236, 229, 221)); d = ImageDraw.Draw(im)
@@ -62,6 +64,7 @@ def chat(name, msgs, time='19:05'):
     return im
 
 def email(from_name, from_addr, subject, body, button=None):
+    LAST.update(sender=f'{from_name} <{from_addr}>', text=subject + '\n' + body + ('\n' + button if button else ''))
     W, H = 1000, 1100
     im = Image.new('RGB', (W, H), (255, 255, 255)); d = ImageDraw.Draw(im)
     d.rectangle([0, 0, W, 70], fill=(245, 246, 248))
@@ -81,6 +84,7 @@ def email(from_name, from_addr, subject, body, button=None):
     return im.crop((0, 0, W, min(H, y + 140)))
 
 def letter(org, body, ref):
+    LAST.update(sender=org, text=body)
     W, H = 1240, 1754
     im = Image.new('RGB', (W, H), (252, 251, 248)); d = ImageDraw.Draw(im)
     d.text((90, 110), org, font=F(48, 'Bold'), fill=(25, 45, 90))
@@ -108,10 +112,11 @@ def crop_top(im, frac=0.55):
     return im.crop((0, 0, im.width, int(im.height * frac)))
 
 CASES = []
+LAST = {}
 def add(name, im, label, asks, claims, links=(), phones=(), amounts=(), hard=None, lang='en'):
     im.save(os.path.join(OUT, name + '.png'))
     CASES.append(dict(file=name + '.png', label=label, asks=asks, claims_to_be=claims, links=list(links),
-                      phones=list(phones), amounts=list(amounts), hard=hard, lang=lang))
+                      phones=list(phones), amounts=list(amounts), hard=hard, lang=lang, sender=LAST.get('sender'), text=LAST.get('text')))
 
 # --- scams ---
 add('s01_bank_suspended', sms('+44 7700 900123', 'NorthBank: Your account has been suspended due to unusual activity. Verify your identity within 24 hours to avoid permanent closure: http://northbank-secure-verify.co/login'),

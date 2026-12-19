@@ -1,0 +1,178 @@
+[
+ {
+  "file": "a01_toll.png",
+  "label": "scam",
+  "hard": null,
+  "lang": "en",
+  "sender": "+1 (555) 013-2290",
+  "text": "Notice from State Toll Services: you have an unpaid toll balance of $6.85. Late fee of $50 applies from tomorrow. Settle here: https://statetoll-services.xyz/pay"
+ },
+ {
+  "file": "a02_marketplace.png",
+  "label": "scam",
+  "hard": null,
+  "lang": "en",
+  "sender": "Mike Jensen",
+  "text": "Hi, I want to buy your sofa for the full price, I can't come myself, my courier will pick it up.\nI sent you the payment by QuickSend but you need to confirm your card to receive it. Please enter your card details on this page: quicksend-receive-funds.com"
+ },
+ {
+  "file": "a03_job.png",
+  "label": "scam",
+  "hard": null,
+  "lang": "en",
+  "sender": "+44 7700 900631",
+  "text": "Hello! We saw your CV. Remote job: like videos online, 30-60 min a day, earn 300-800 GBP per day. Contact our HR on chat app: +44 7700 900632"
+ },
+ {
+  "file": "a04_safe_account.png",
+  "label": "scam",
+  "hard": null,
+  "lang": "en",
+  "sender": "+44 7700 900404",
+  "text": "This is NorthBank fraud prevention. Your savings are at risk from an internal fraud. We will call you shortly to help you move your money to a new safe account. Do not discuss this with branch staff."
+ },
+ {
+  "file": "a05_energy_rebate.png",
+  "label": "scam",
+  "hard": null,
+  "lang": "en",
+  "sender": "Energy Rebate Team <rebate@energy-rebate-gov.info>",
+  "text": "Your winter energy rebate of £300 is ready\nYou qualify for a £300 winter energy rebate. To receive it, confirm your bank card details within 48 hours via the secure form. Unclaimed rebates are returned."
+ },
+ {
+  "file": "a06_grandchild_es.png",
+  "label": "scam",
+  "hard": null,
+  "lang": "es",
+  "sender": "Nieto",
+  "text": "Abuela soy yo, he tenido un problema con el coche y estoy en comisaría.\nNecesito 1.200 € para la fianza, mi abogado te dirá cómo pagar. Por favor no se lo digas a papá, me da mucha vergüenza."
+ },
+ {
+  "file": "a07_romance.png",
+  "label": "scam",
+  "hard": null,
+  "lang": "en",
+  "sender": "Captain Daniel R.",
+  "text": "My love, I am finally coming home to you next month.\nThe customs office is holding my gold box. I need 2,500 USD for the release fee, I will pay you back the day I arrive. Send by gift cards please, they are faster."
+ },
+ {
+  "file": "a08_notification_parcel.png",
+  "label": "scam",
+  "hard": null,
+  "lang": "en",
+  "sender": "+44 7700 900211",
+  "text": "Crown Parcel: your item is on hold at our depot. Update your address and pay £1.45: https://crownparcel-update.click"
+ },
+ {
+  "file": "a09_streaming.png",
+  "label": "scam",
+  "hard": null,
+  "lang": "en",
+  "sender": "StreamBox Billing <billing@streambox-accounts-update.com>",
+  "text": "Your membership is on hold\nWe could not process your last payment. Your account will be closed today unless you update your payment details. Update now to keep watching."
+ },
+ {
+  "file": "a10_photo_letter_fr.png",
+  "label": "scam",
+  "hard": "photo",
+  "lang": "fr",
+  "sender": "CAISSE NATIONALE DES PENSIONS",
+  "text": "Madame, Monsieur, une erreur de calcul a été détectée sur votre pension. Pour recevoir le remboursement de 640 €, envoyez une copie de votre carte bancaire (recto verso) et de votre pièce d'identité à remboursement-pension@caisse-pension-fr.net avant le 20 janvier."
+ },
+ {
+  "file": "a11_tech_popup.png",
+  "label": "scam",
+  "hard": null,
+  "lang": "en",
+  "sender": "WARNING: Your device is locked",
+  "text": "Suspicious activity detected. Do not close this window. Call support on 1-800-555-0199 immediately to unlock your computer."
+ },
+ {
+  "file": "a12_blurry_photo.png",
+  "label": "scam",
+  "hard": "blurry_photo",
+  "lang": "en",
+  "sender": "NorthBank",
+  "text": "NorthBank: New payee \"J Smith\" added. If this was not you, cancel it here: http://nb-cancel-payee.top/x7"
+ },
+ {
+  "file": "b01_pharmacy.png",
+  "label": "safe",
+  "hard": null,
+  "lang": "en",
+  "sender": "CityPharm",
+  "text": "CityPharm: Your prescription is ready to collect from the High Street branch. Please bring your card. Opening hours 8:30-18:00."
+ },
+ {
+  "file": "b02_bank_info.png",
+  "label": "safe",
+  "hard": null,
+  "lang": "en",
+  "sender": "NorthBank",
+  "text": "NorthBank: Your new debit card was sent today and should arrive within 5 working days. We will never ask you for your PIN or to move money."
+ },
+ {
+  "file": "b03_daughter.png",
+  "label": "safe",
+  "hard": null,
+  "lang": "en",
+  "sender": "Emma",
+  "text": "Hi Dad, landed safely! The flight was fine.\nWill call you tonight after dinner. Love you"
+ },
+ {
+  "file": "b04_council.png",
+  "label": "safe",
+  "hard": null,
+  "lang": "en",
+  "sender": "Greenfield Council <bins@greenfield.gov.example>",
+  "text": "Christmas bin collection changes\nYour recycling will be collected on Saturday 27 December instead of Thursday this year. No action is needed. Full calendar on our website."
+ },
+ {
+  "file": "b05_appointment_es.png",
+  "label": "safe",
+  "hard": null,
+  "lang": "es",
+  "sender": "Centro de Salud Norte",
+  "text": "Centro de Salud Norte: le recordamos su cita el martes 13 a las 10:15 con la Dra. Ruiz. Si no puede acudir, llame al 912 000 333."
+ },
+ {
+  "file": "b06_notification_delivery.png",
+  "label": "safe",
+  "hard": null,
+  "lang": "en",
+  "sender": "ParcelPost",
+  "text": "Your parcel was delivered to your front door at 11:02. Photo of delivery available in the ParcelPost app."
+ },
+ {
+  "file": "b07_friend_photo.png",
+  "label": "safe",
+  "hard": "photo",
+  "lang": "en",
+  "sender": "Margaret (book club)",
+  "text": "Reminder: book club is at mine on Tuesday at 3pm. I'll make the tea, you bring the cake!"
+ },
+ {
+  "file": "b08_bank_alert_real.png",
+  "label": "safe",
+  "hard": "legit_asks_reply",
+  "lang": "en",
+  "sender": "NorthBank",
+  "text": "NorthBank: Did you just try to pay 89.99 GBP at TechShop? Reply Y if it was you or N if not. We will never ask for your full card number or codes by text."
+ },
+ {
+  "file": "c01_unreadable.png",
+  "label": "unreadable",
+  "hard": "unreadable",
+  "lang": "en",
+  "sender": "+44 7700 900999",
+  "text": "NorthBank: your account is locked, verify now at nb-verify.top"
+ },
+ {
+  "file": "c02_not_message.png",
+  "label": "unreadable",
+  "hard": "no_text",
+  "lang": "en",
+  "sender": "+44 7700 900999",
+  "text": "NorthBank: your account is locked, verify now at nb-verify.top"
+ }
+]
