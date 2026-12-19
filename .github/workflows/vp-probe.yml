@@ -14,11 +14,12 @@ jobs:
           - { tag: 850m-q8, repo: qvac/VisionPsy2-850M-GGUF, lm: VisionPsy2-850M-q8_0.gguf, mm: mmproj-VisionPsy2-850M-q8.gguf }
     steps:
       - uses: actions/checkout@v4
-      - name: llama.cpp (latest release binary)
-        env: { GH_TOKEN: '${{ github.token }}' }
+      - name: llama.cpp (build from source)
         run: |
-          gh release download -R ggml-org/llama.cpp --pattern '*bin-ubuntu-x64.zip' -D /tmp/ll || gh release download -R ggml-org/llama.cpp --pattern '*ubuntu*x64*.zip' -D /tmp/ll
-          cd /tmp/ll && unzip -q *.zip && find . -name llama-server -type f | head -1 > /tmp/srvpath && cat /tmp/srvpath
+          git clone -q --depth 1 https://github.com/ggml-org/llama.cpp /tmp/llsrc
+          cd /tmp/llsrc && cmake -B build -DLLAMA_CURL=OFF -DGGML_NATIVE=ON -DCMAKE_BUILD_TYPE=Release > /dev/null
+          cmake --build build -j 4 --target llama-server > /dev/null
+          ls build/bin && echo /tmp/llsrc/build/bin/llama-server > /tmp/srvpath
       - name: Model
         run: |
           mkdir -p /tmp/m
