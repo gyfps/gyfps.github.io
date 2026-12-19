@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gibwork Launch Day UX Bug Hunt — 62 UI findings by Edk</title>
+<title>Gibwork Launch Day UX Bug Hunt — 65 UI findings by Edk</title>
 <meta name="robots" content="noindex">
 <style>
   :root { --ink:#16201b; --muted:#5d6b64; --line:#dfe5e1; --bg:#f6f8f7; --red:#e2264d; --sev-h:#b42318; --sev-m:#b54708; --sev-l:#475467; }
@@ -42,7 +42,7 @@
 <body>
 <main>
 <h1>Gibwork Launch Day UX Bug Hunt — UI findings</h1>
-<p class="lede">62 distinct, reproducible UI issues in the Gibwork web app on a desktop browser. Each one lists the page, the steps, what looks wrong and an annotated screenshot. Only visual and interface issues are included: no feature requests, backend, wallet or performance items. All screenshots come from a fresh test account (“Edk”) and are unedited apart from the red annotations.</p>
+<p class="lede">65 distinct, reproducible UI issues in the Gibwork web app on a desktop browser. Each one lists the page, the steps, what looks wrong and an annotated screenshot. Only visual and interface issues are included: no feature requests, backend, wallet or performance items. All screenshots come from a fresh test account (“Edk”) and are unedited apart from the red annotations.</p>
 
 <div class="env">
   <div><b>Browser</b>Chrome 158 on macOS</div>
@@ -811,6 +811,42 @@
 <h3>Suggested fix</h3>
 <p class="fix">Keep the brief readable and show the limit message once, as a banner with a real “Get verified” button.</p>
 <figure><img src="img/62-submission-gate.png" alt="Submission gate"></figure>
+</article>
+
+<article id="f63" data-sev="Medium" data-page="Header (keyboard)">
+<h2>63. Keyboard focus is invisible or barely visible in the header</h2>
+<div class="meta">Page: <code>https://gib.work/</code> (header on every page)</div>
+<h3>Steps</h3>
+<ol><li>Click on an empty part of the page, then press Tab repeatedly.</li></ol>
+<h3>What looks wrong</h3>
+<p>The search field gets focus with no ring at all (its outline colour is transparent). Post Bounty, Messages and Notifications get a faint grey ring (15% black). The account avatar shows nothing. The feed cards right below get a strong green ring, so keyboard users lose track of where they are in the header.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Use one visible focus style for every control (for example the green ring used on feed cards) with :focus-visible.</p>
+<figure><img src="img/63-focus-rings.png" alt="Focus rings"></figure>
+</article>
+
+<article id="f64" data-sev="Low" data-page="/messages GIF picker">
+<h2>64. The GIF picker cuts off its last category chip</h2>
+<div class="meta">Page: <code>/messages</code> → open a conversation → <b>GIF</b></div>
+<h3>Steps</h3>
+<ol><li>Open a conversation and click GIF.</li></ol>
+<h3>What looks wrong</h3>
+<p>The row of categories (Trending, Hi, Haha, Love, 👍 …) is cut in the middle of the last chip, with no fade, arrow or scrollbar to show that it scrolls sideways.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Add a fade or arrow at the edge of the row, or let the chips wrap onto a second line.</p>
+<figure><img src="img/64-gif-chips.png" alt="GIF chips"></figure>
+</article>
+
+<article id="f65" data-sev="Medium" data-page="/&lt;user&gt; profile">
+<h2>65. “Send” on a user profile does nothing</h2>
+<div class="meta">Page: <code>https://gib.work/basis</code> (any other user’s profile) · wallet balance $0</div>
+<h3>Steps</h3>
+<ol><li>Open another user’s profile.</li><li>Click Send (its accessible name is “Send to Evan”).</li></ol>
+<h3>What looks wrong</h3>
+<p>Nothing happens: no dialog, no message such as “Add funds first”, and no console error. Settings → Wallet → Send, on the other hand, opens a dialog even with a $0 balance.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Open the same Send dialog with the recipient filled in, or disable the button with a short reason (for example “Your balance is $0”).</p>
+<figure><img src="img/65-profile-send.png" alt="Profile send"></figure>
 </article>
 
 <footer>Report by Edk · Every finding reproduced by hand on 18–19 Dec 2026 · Full-resolution PNGs are in <code>/img</code>.</footer>
