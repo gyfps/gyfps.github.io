@@ -1,0 +1,29 @@
+name: vp-sdk
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sdk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Model
+        run: |
+          mkdir -p /tmp/m
+          curl -sSL -o /tmp/m/lm.gguf https://huggingface.co/qvac/VisionPsy2-850M-GGUF/resolve/main/VisionPsy2-850M-q4_k_m-imat.gguf
+          curl -sSL -o /tmp/m/mm.gguf https://huggingface.co/qvac/VisionPsy2-850M-GGUF/resolve/main/mmproj-VisionPsy2-850M-q8.gguf
+      - name: SDK probe
+        run: |
+          mkdir /tmp/p && cp vp-sdk/sdk-probe.mjs /tmp/p/ && cd /tmp/p && npm init -y >/dev/null && npm pkg set type=module
+          npm i --silent @qvac/sdk bare-runtime-linux-x64 2>&1 | tail -3; npm ls @qvac/sdk | tail -2
+          LM=/tmp/m/lm.gguf MM=/tmp/m/mm.gguf IMG=$GITHUB_WORKSPACE/vp-study/img2/a04_safe_account.png timeout 900 node sdk-probe.mjs 2>&1 | tail -40 | tee /tmp/sdk.log
+      - name: Push log
+        if: always()
+        run: |
+          git config --global user.name probe && git config --global user.email probe@users.noreply.github.com
+          rm -rf /tmp/o && git clone -q --depth 1 -b vp-probe-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/o
+          cp /tmp/sdk.log /tmp/o/r/sdk-probe.log 2>/dev/null || echo "no log" > /tmp/o/r/sdk-probe.log
+          cd /tmp/o && git add r && git commit -qm "sdk probe" && git push -q
