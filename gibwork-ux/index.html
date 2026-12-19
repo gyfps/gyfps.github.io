@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gibwork Launch Day UX Bug Hunt — 30 UI findings by Edk</title>
+<title>Gibwork Launch Day UX Bug Hunt — 56 UI findings by Edk</title>
 <meta name="robots" content="noindex">
 <style>
   :root { --ink:#16201b; --muted:#5d6b64; --line:#dfe5e1; --bg:#f6f8f7; --red:#e2264d; --sev-h:#b42318; --sev-m:#b54708; --sev-l:#475467; }
@@ -42,7 +42,7 @@
 <body>
 <main>
 <h1>Gibwork Launch Day UX Bug Hunt — UI findings</h1>
-<p class="lede">30 distinct, reproducible UI issues in the Gibwork web app on a desktop browser. Each one lists the page, the steps, what looks wrong and an annotated screenshot. Only visual and interface issues are included: no feature requests, backend, wallet or performance items. All screenshots come from a fresh test account (“Edk”) and are unedited apart from the red annotations.</p>
+<p class="lede">56 distinct, reproducible UI issues in the Gibwork web app on a desktop browser. Each one lists the page, the steps, what looks wrong and an annotated screenshot. Only visual and interface issues are included: no feature requests, backend, wallet or performance items. All screenshots come from a fresh test account (“Edk”) and are unedited apart from the red annotations.</p>
 
 <div class="env">
   <div><b>Browser</b>Chrome 158 on macOS</div>
@@ -50,7 +50,7 @@
   <div><b>Also checked</b>1024 × 457, 1022 × 642 and 1022 × 729</div>
   <div><b>Browser locale</b>es-ES (relevant to #2)</div>
   <div><b>Tested</b>18–19 Dec 2026, signed in, fresh account</div>
-  <div><b>Account</b>Fresh test account, no wallet</div>
+  <div><b>Account</b>Fresh test account, $0 balance</div>
 </div>
 
 <p class="dl">Also available as a spreadsheet: <a href="findings.csv" download>findings.csv</a> (one row per finding, with page, steps, severity and screenshot links).</p>
@@ -413,8 +413,8 @@
 <figure><img src="img/29-referrals-width.png" alt="Referrals width"></figure>
 </article>
 
-<article id="f30" data-sev="Low" data-page="/bounties, /submissions">
-<h2>30. “Bounties” and “Submissions” pages have no title</h2>
+<article id="f30" data-sev="Low" data-page="/bounties, /submissions, /pages">
+<h2>30. “Bounties”, “Submissions” and “Pages” have no title</h2>
 <div class="meta">Pages: account menu → Bounties (<code>/bounties</code>) and Submissions (<code>/submissions</code>)</div>
 <h3>Steps</h3>
 <ol><li>Open Bounties, then Submissions, from the account menu.</li></ol>
@@ -423,6 +423,319 @@
 <h3>Suggested fix</h3>
 <p class="fix">Add a page heading (“My bounties”, “My submissions”) on the left of the filter row.</p>
 <figure><img src="img/30-no-titles.png" alt="No page titles"></figure>
+<figure><img src="img/30-pages.png" alt="Pages page without title"><figcaption>Account menu → Pages (<code>/pages</code>) has the same problem.</figcaption></figure>
+</article>
+
+<article id="f31" data-sev="Low" data-page="Bounty page description">
+<h2>31. The bounty description uses three text sizes and its first heading touches the paragraph above</h2>
+<div class="meta">Page: <code>https://gib.work/tasks/0ca0bb53-fc14-4c0b-9d64-e9990671631a</code> (this bounty)</div>
+<h3>Steps</h3>
+<ol><li>Open this bounty and read the description card.</li></ol>
+<h3>What looks wrong</h3>
+<p>The intro paragraph is 15 px at 85% black, the next paragraph is 14.5 px at 68% black and the list is 14 px at 75% black. The first heading, “Bounty Description”, has no space above it and sits right under the previous paragraph, while “Requirements” further down gets 20 px.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Use one body size and one text colour for the description, and give every heading the same top margin (for example 20 px).</p>
+<figure><img src="img/31-description-type.png" alt="Description typography"></figure>
+</article>
+
+<article id="f32" data-sev="Low" data-page="/bounty/&lt;id&gt;/application">
+<h2>32. An answered application question is still marked as required</h2>
+<div class="meta">Page: this bounty → <b>View application</b> (<code>/bounty/&lt;id&gt;/application</code>)</div>
+<h3>Steps</h3>
+<ol><li>Apply to a bounty that asks a required question.</li><li>Open View application.</li></ol>
+<h3>What looks wrong</h3>
+<p>The read-only view shows “Where will you test the Gibwork changes? *”. The asterisk only makes sense on the form; next to a saved answer it looks like something is still missing.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Drop the required marker in the read-only view and style the question as a label with the answer underneath.</p>
+<figure><img src="img/32-answered-required.png" alt="Answered question with asterisk"></figure>
+</article>
+
+<article id="f33" data-sev="Low" data-page="Bounty page cards">
+<h2>33. Cards on the bounty page use four different inner paddings</h2>
+<div class="meta">Page: <code>https://gib.work/tasks/0ca0bb53-fc14-4c0b-9d64-e9990671631a</code> (this bounty) and <code>/tasks/&lt;completed bounty&gt;</code></div>
+<h3>Steps</h3>
+<ol><li>Open a bounty page and compare where the text starts inside each card.</li></ol>
+<h3>What looks wrong</h3>
+<p>Text starts 17 px in on the creator card and Share &amp; Earn, 21 px in on Your application and Bounty Completed, 25 px in on the stats card and 27 px in on the description. The cards are stacked in one column, so the jagged left edge is easy to see.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Use one card padding (for example 20 px) for every card in the column.</p>
+<figure><img src="img/33-card-padding.png" alt="Card padding"></figure>
+</article>
+
+<article id="f34" data-sev="Low" data-page="Bounty page">
+<h2>34. The bounty page mixes Title Case and sentence case</h2>
+<div class="meta">Page: <code>https://gib.work/tasks/0ca0bb53-fc14-4c0b-9d64-e9990671631a</code> (this bounty)</div>
+<h3>Steps</h3>
+<ol><li>Look at the stats card.</li><li>Click View application, then look at the same row.</li></ol>
+<h3>What looks wrong</h3>
+<p>The stats card has “Minimum Payout” next to “Approval odds”. The toggle row reads “View application” and, once clicked, “View Bounty Details”. Other labels on the page (“Application required”, “Share &amp; Earn”) mix the two styles as well.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Pick sentence case (it is the most common style in the app) and apply it to every label on the page.</p>
+<figure><img src="img/34-mixed-case.png" alt="Mixed case"></figure>
+</article>
+
+<article id="f35" data-sev="Medium" data-page="Settings, wallet, Post Bounty">
+<h2>35. Disabled green buttons are almost unreadable (contrast 1.8 : 1)</h2>
+<div class="meta">Pages: Settings → Notifications, Settings → Wallet → Send / Unlock, Post Bounty step 1</div>
+<h3>Steps</h3>
+<ol><li>Open Settings → Notifications without changing anything.</li><li>Open Wallet → Send, or Post Bounty with an empty title.</li></ol>
+<h3>What looks wrong</h3>
+<p>Disabled primary buttons keep white text and fade the whole button to 45–50% opacity. White on the resulting pale green is about 1.8 : 1, so “Save Changes”, “Review transfer”, “Unlock wallet” and “Next” are hard to read, and nothing says why they are disabled.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Use a grey disabled style with dark text (at least 4.5 : 1), and show a short hint such as “Change a setting to save”.</p>
+<figure><img src="img/35-disabled-contrast.png" alt="Disabled button contrast"></figure>
+</article>
+
+<article id="f36" data-sev="Low" data-page="Settings → Wallet">
+<h2>36. The wallet refresh icon floats like a superscript</h2>
+<div class="meta">Page: <code>/account/wallet</code></div>
+<h3>Steps</h3>
+<ol><li>Open Settings → Wallet.</li></ol>
+<h3>What looks wrong</h3>
+<p>The refresh icon next to the balance is aligned to the top of the 32 px amount instead of its middle, so it looks like a footnote mark.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Centre the icon vertically on the amount (align-items:center), or move it next to the “earned so far” line.</p>
+<figure><img src="img/36-refresh-icon.png" alt="Refresh icon"></figure>
+</article>
+
+<article id="f37" data-sev="Medium" data-page="Settings → Wallet dialogs">
+<h2>37. The Send and Unlock wallet dialogs look like they come from two different apps</h2>
+<div class="meta">Page: <code>/account/wallet</code> → <b>Send</b> and <b>Unlock</b></div>
+<h3>Steps</h3>
+<ol><li>Open Settings → Wallet and click Send. Close it.</li><li>Click Unlock.</li></ol>
+<h3>What looks wrong</h3>
+<p>Same card, two dialogs, two designs. Send has an 18 px title, 14 px labels, a text “×”, square-cornered buttons (6 px) and a full-width primary button. Unlock has a 16 px title, 12 px labels, an icon close button, a pill-shaped primary button aligned right, and an unstyled browser checkbox. The Post Bounty paywall dialogs use yet another full-width style.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Build all dialogs from one component: same title size, close button, label size, and primary button shape and position. Style the checkbox to match the app.</p>
+<figure><img src="img/37-wallet-dialogs.png" alt="Wallet dialogs"></figure>
+</article>
+
+<article id="f38" data-sev="Low" data-page="Inputs">
+<h2>38. Text inputs come in two unrelated styles</h2>
+<div class="meta">Pages: Settings → Profile vs Wallet → Send (also the header search and Post Bounty)</div>
+<h3>Steps</h3>
+<ol><li>Open Settings → Profile and look at Username.</li><li>Open Wallet → Send and look at Destination wallet.</li></ol>
+<h3>What looks wrong</h3>
+<p>Profile fields are white with a 1 px border, 6 px corners and 40 px height. The Send fields are grey-filled with no border, 8 px corners and 44 px height. Right next to the Send amount field, the “Max” button uses 6 px corners again.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Define one input style (fill, border, radius, height) and use it in every form.</p>
+<figure><img src="img/38-input-styles.png" alt="Input styles"></figure>
+</article>
+
+<article id="f39" data-sev="Medium" data-page="/terms, /privacy">
+<h2>39. The Terms and Privacy page titles fall back to a monospace font</h2>
+<div class="meta">Pages: <code>https://gib.work/terms</code> and <code>https://gib.work/privacy</code></div>
+<h3>Steps</h3>
+<ol><li>Open the footer → Terms, or Privacy.</li></ol>
+<h3>What looks wrong</h3>
+<p>The 30 px H1 (“Terms of Service”, “Privacy Policy”) is set in <code>ui-monospace, SFMono, Menlo…</code> while every other heading and paragraph uses Inter. It looks like a font failed to load.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Set the legal page H1 to Inter, the same as the section headings below it.</p>
+<figure><img src="img/39-legal-font.png" alt="Monospace title"></figure>
+</article>
+
+<article id="f40" data-sev="Low" data-page="/privacy">
+<h2>40. Missing space after a link in the Privacy Policy</h2>
+<div class="meta">Page: <code>https://gib.work/privacy</code> → section 1</div>
+<h3>Steps</h3>
+<ol><li>Open Privacy and read the first paragraph of “1. Overview”.</li></ol>
+<h3>What looks wrong</h3>
+<p>The text reads “…available through gib.workand any successor domain…”: there is no space between the link and the next word.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Add the space after the link (outside the &lt;a&gt; element).</p>
+<figure><img src="img/40-missing-space.png" alt="Missing space"></figure>
+</article>
+
+<article id="f41" data-sev="Low" data-page="/privacy, /terms">
+<h2>41. Wrapped lines in the legal pages’ bullet lists start under the bullet</h2>
+<div class="meta">Page: <code>https://gib.work/privacy</code> → “2. Information We Collect”</div>
+<h3>Steps</h3>
+<ol><li>Open Privacy and look at any bullet that wraps to a second line.</li></ol>
+<h3>What looks wrong</h3>
+<p>The first line starts after the bullet, but the second line starts back under the bullet, so long items read as one block and the list structure is lost.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Use a normal list with an outside marker (list-style-position:outside and padding-left), so wrapped lines line up with the first line of text.</p>
+<figure><img src="img/41-list-indent.png" alt="List indent"></figure>
+</article>
+
+<article id="f42" data-sev="Low" data-page="/p/gibwork">
+<h2>42. Section titles on a Page use two styles and three left edges</h2>
+<div class="meta">Page: <code>https://gib.work/p/gibwork</code> (account menu → Pages → Gibwork)</div>
+<h3>Steps</h3>
+<ol><li>Open the Gibwork Page and compare the left edges of “Bounties” and “About” with the header text.</li></ol>
+<h3>What looks wrong</h3>
+<p>Header text starts at 49 px. “Bounties” is a dark 600-weight title outside the cards at 28 px, aligned with neither the card edge (24 px) nor the content. “About” is a grey 500-weight title inside its card at 45 px.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Use one section-title style and place every title in the same spot: either outside the cards on the card edge, or inside them on the content edge.</p>
+<figure><img src="img/42-page-headings.png" alt="Page headings"></figure>
+</article>
+
+<article id="f43" data-sev="Low" data-page="/p/gibwork">
+<h2>43. The same social links appear twice on a Page</h2>
+<div class="meta">Page: <code>https://gib.work/p/gibwork</code></div>
+<h3>Steps</h3>
+<ol><li>Open the Gibwork Page and scroll down to About.</li></ol>
+<h3>What looks wrong</h3>
+<p>Website, X, GitHub and Discord are shown as icon buttons in the header and again as a full list in About, on a page with a single bounty.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Keep one of the two: the header icons, or the About list.</p>
+<figure><img src="img/43-duplicate-links.png" alt="Duplicate links"></figure>
+</article>
+
+<article id="f44" data-sev="Low" data-page="Home feed">
+<h2>44. The feed shows the same creator in different ways</h2>
+<div class="meta">Page: <code>https://gib.work/</code></div>
+<h3>Steps</h3>
+<ol><li>Open the home feed and compare the author line under each bounty.</li></ol>
+<h3>What looks wrong</h3>
+<p>Gibwork appears once as “Gibwork” with a rounded-square logo and no badge, and once as “@gibwork” with a round logo and a purple badge. Other creators appear only by @handle (“@basis”), although their profile shows a name (“Evan”).</p>
+<h3>Suggested fix</h3>
+<p class="fix">Use one author format everywhere in the feed (name, then handle on hover or in grey) and one avatar shape per account type.</p>
+<figure><img src="img/44-feed-authors.png" alt="Feed authors"></figure>
+</article>
+
+<article id="f45" data-sev="Low" data-page="/hire">
+<h2>45. The Post Bounty title placeholder ends with four dots</h2>
+<div class="meta">Page: Post Bounty (<code>/hire</code>)</div>
+<h3>Steps</h3>
+<ol><li>Click Post Bounty and look at the empty title field.</li></ol>
+<h3>What looks wrong</h3>
+<p>The placeholder reads “Create a bounty for....” with four dots.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Use an ellipsis: “Create a bounty for…”.</p>
+<figure><img src="img/45-placeholder-dots.png" alt="Four dots"></figure>
+</article>
+
+<article id="f46" data-sev="Medium" data-page="/hire step 1">
+<h2>46. Back and Next sit in the middle of the form, above the fields they depend on</h2>
+<div class="meta">Page: Post Bounty (<code>/hire</code>), step 1</div>
+<h3>Steps</h3>
+<ol><li>Click Post Bounty.</li></ol>
+<h3>What looks wrong</h3>
+<p>The Back / Next row sits between the title and the description editor, so you have to scroll back up past the editor to press Next. Back is also shown on step 1, where there is nowhere to go back to, and its disabled state looks almost the same as the enabled one.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Move the step buttons to the end of the form (or make the row sticky at the bottom), and hide Back on step 1.</p>
+<figure><img src="img/46-step-buttons.png" alt="Step buttons"></figure>
+</article>
+
+<article id="f47" data-sev="Medium" data-page="/hire step 1">
+<h2>47. Plus-only workflow options look like normal toggles and open a paywall</h2>
+<div class="meta">Page: Post Bounty (<code>/hire</code>) → Workflow options</div>
+<h3>Steps</h3>
+<ol><li>On a free account, click the “Require an application” or “Structured form” toggle.</li></ol>
+<h3>What looks wrong</h3>
+<p>Both look like ordinary switches. Clicking them opens a “Subscribe to Gibwork Plus” dialog instead of switching. Settings → Account marks the same kind of feature with a “Plus required” badge, but this form has no badge or lock icon. In the Structured form preview, “Required fields” is shown in error red and the ticks are black.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Add the same “Plus” badge (or a lock icon) next to Plus-only options, and keep red for errors only.</p>
+<figure><img src="img/47-paywall-toggles.png" alt="Paywalled toggles"></figure>
+</article>
+
+<article id="f48" data-sev="Medium" data-page="/hire AI Compose">
+<h2>48. AI Compose changes the title layout, and Generate does nothing with an empty prompt</h2>
+<div class="meta">Page: Post Bounty (<code>/hire</code>) → <b>AI Compose</b></div>
+<h3>Steps</h3>
+<ol><li>Click AI Compose.</li><li>Without typing anything, click Generate.</li></ol>
+<h3>What looks wrong</h3>
+<p>The title text shrinks from 22 px to 16 px, moves down and the card grows, but the placeholder stays “Create a bounty for....”, so nothing says what to type. Generate stays enabled and clicking it with an empty prompt does nothing, with no message. The two buttons next to each other also have different corner radii (10 px and 8 px).</p>
+<h3>Suggested fix</h3>
+<p class="fix">Disable Generate until there is text (or show “Describe the work first”), use a placeholder that explains the prompt, and give both buttons the same radius.</p>
+<figure><img src="img/48-ai-compose.png" alt="AI Compose"></figure>
+</article>
+
+<article id="f49" data-sev="Medium" data-page="/search">
+<h2>49. Search lists completed bounties as if they were open</h2>
+<div class="meta">Page: <code>https://gib.work/search?q=design</code></div>
+<h3>Steps</h3>
+<ol><li>Search for “design”.</li><li>Open “Design Social Media Graphics for Gibwork”.</li></ol>
+<h3>What looks wrong</h3>
+<p>In the results the bounty looks like any open bounty: green price, no status. Its page says “Bounty Completed!” and the deadline is “Closed”.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Show a “Completed” or “Closed” tag (and grey out the price) in search results, or sort closed bounties after open ones.</p>
+<figure><img src="img/49-search-completed.png" alt="Completed bounty in search"></figure>
+</article>
+
+<article id="f50" data-sev="Low" data-page="Completed bounty page">
+<h2>50. A closed bounty still shows approval odds and a “Share &amp; Earn” link</h2>
+<div class="meta">Page: a completed bounty, e.g. “Design Social Media Graphics for Gibwork”</div>
+<h3>Steps</h3>
+<ol><li>Open a completed bounty and scroll to the stats.</li></ol>
+<h3>What looks wrong</h3>
+<p>The deadline says “Closed” and the top says “Bounty Completed!”, but the card still shows “Approval odds 2%” and the Share &amp; Earn box still invites you to share the bounty for a referral.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Hide approval odds and Share &amp; Earn on closed bounties, and use one word for the state (“Completed” or “Closed”).</p>
+<figure><img src="img/50-closed-bounty.png" alt="Closed bounty"></figure>
+</article>
+
+<article id="f51" data-sev="Medium" data-page="Bounty comments">
+<h2>51. URLs in comments are drawn with “×” instead of “x”</h2>
+<div class="meta">Page: completed bounty “Design Social Media Graphics for Gibwork” → comments (comment by smii77617)</div>
+<h3>Steps</h3>
+<ol><li>Open the bounty and scroll to the comments.</li></ol>
+<h3>What looks wrong</h3>
+<p>A Google Drive link ends in “…W5x4”, but it is displayed as “…W5×4”. Inter’s contextual alternates turn an “x” between digits into a multiplication sign, so anyone retyping the link gets it wrong.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Turn contextual alternates off for user-generated text and links: <code>font-feature-settings:"calt" 0</code>.</p>
+<figure><img src="img/51-url-times.png" alt="x drawn as multiplication sign"></figure>
+</article>
+
+<article id="f52" data-sev="Medium" data-page="Bounty comments">
+<h2>52. Links in comments are plain text and can’t be clicked</h2>
+<div class="meta">Page: any bounty with comments, e.g. “Design Social Media Graphics for Gibwork”</div>
+<h3>Steps</h3>
+<ol><li>Scroll to the comments and try to click a submission link.</li></ol>
+<h3>What looks wrong</h3>
+<p>Comments are full of Drive and portfolio links, but none of them are links, so reviewers have to select and copy them by hand.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Auto-link URLs in comments (open them in a new tab with rel="noopener nofollow").</p>
+<figure><img src="img/52-comment-links.png" alt="Plain-text links"></figure>
+</article>
+
+<article id="f53" data-sev="Low" data-page="/messages">
+<h2>53. Messages uses half the column gap of every other two-column page</h2>
+<div class="meta">Page: <code>https://gib.work/messages</code> vs <code>/account</code> and <code>/search</code></div>
+<h3>Steps</h3>
+<ol><li>Open Messages, then Settings or Search, and compare the gap between the two columns.</li></ol>
+<h3>What looks wrong</h3>
+<p>The conversation list and the thread panel are 12 px apart. Settings and Search use 24 px for the same two-column layout.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Use the same 24 px gap on Messages.</p>
+<figure><img src="img/53-column-gap.png" alt="Column gap"></figure>
+</article>
+
+<article id="f54" data-sev="Low" data-page="/search">
+<h2>54. Avatar placeholders use one letter in some places and two in others</h2>
+<div class="meta">Page: <code>https://gib.work/search?q=design</code></div>
+<h3>Steps</h3>
+<ol><li>Search for “design” and compare avatars without a photo.</li></ol>
+<h3>What looks wrong</h3>
+<p>People without a photo get one initial (“D”); in the bounty list a creator without a photo gets two (“RW”), in a much smaller circle. The header uses one letter (“E”).</p>
+<h3>Suggested fix</h3>
+<p class="fix">Use one rule for initials (one or two letters) across the app.</p>
+<figure><img src="img/54-initials.png" alt="Initials"></figure>
+</article>
+
+<article id="f55" data-sev="Low" data-page="Get Verified / plans screen">
+<h2>55. The plans screen shifts the logo and opens with a blue browser focus ring</h2>
+<div class="meta">Page: account menu → <b>Get Verified</b> (full-screen plans view)</div>
+<h3>Steps</h3>
+<ol><li>Open the account menu and click Get Verified.</li></ol>
+<h3>What looks wrong</h3>
+<p>The logo moves from x 24 / y 16 (normal header) to x 16 / y 19, so it visibly jumps. The close button gets Chrome’s default blue focus ring as soon as the screen opens, even when you used the mouse; blue is not used anywhere else.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Keep the logo where the header has it, and use the app’s own focus style with :focus-visible.</p>
+<figure><img src="img/55-plans-screen.png" alt="Plans screen"></figure>
+</article>
+
+<article id="f56" data-sev="Low" data-page="Settings → Profile">
+<h2>56. The settings avatar shows an upload icon on a darker purple instead of your initial</h2>
+<div class="meta">Page: <code>/account/profile</code> vs your profile page</div>
+<h3>Steps</h3>
+<ol><li>Open Settings → Profile on an account without a photo.</li><li>Open your profile page.</li></ol>
+<h3>What looks wrong</h3>
+<p>Settings shows a dark-purple circle with an image icon at all times, while the header and your profile show “E” on the lighter purple. It looks like a different user’s avatar.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Show the normal avatar and reveal the upload icon only on hover or focus.</p>
+<figure><img src="img/56-settings-avatar.png" alt="Settings avatar"></figure>
 </article>
 
 <footer>Report by Edk · Every finding reproduced by hand on 18–19 Dec 2026 · Full-resolution PNGs are in <code>/img</code>.</footer>
