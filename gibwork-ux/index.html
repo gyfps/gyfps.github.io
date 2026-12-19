@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gibwork Launch Day UX Bug Hunt — 66 UI findings by Edk</title>
+<title>Gibwork Launch Day UX Bug Hunt — 74 UI findings by Edk</title>
 <meta name="robots" content="noindex">
 <style>
   :root { --ink:#16201b; --muted:#5d6b64; --line:#dfe5e1; --bg:#f6f8f7; --red:#e2264d; --sev-h:#b42318; --sev-m:#b54708; --sev-l:#475467; }
@@ -42,7 +42,7 @@
 <body>
 <main>
 <h1>Gibwork Launch Day UX Bug Hunt — UI findings</h1>
-<p class="lede">66 distinct, reproducible UI issues in the Gibwork web app on a desktop browser. Each one lists the page, the steps, what looks wrong and an annotated screenshot. Only visual and interface issues are included: no feature requests, backend, wallet or performance items. All screenshots come from a fresh test account (“Edk”) and are unedited apart from the red annotations.</p>
+<p class="lede">74 distinct, reproducible UI issues in the Gibwork web app on a desktop browser. Each one lists the page, the steps, what looks wrong and an annotated screenshot. Only visual and interface issues are included: no feature requests, backend, wallet or performance items. All screenshots come from a fresh test account (“Edk”) and are unedited apart from the red annotations.</p>
 
 <div class="env">
   <div><b>Browser</b>Chrome 158 on macOS</div>
@@ -84,6 +84,7 @@
 <p class="fix">Format every amount with one helper, e.g. Intl.NumberFormat(&#x27;en-US&#x27;, {style:&#x27;currency&#x27;, currency:&#x27;USD&#x27;}), or always use “100.00 USDC”. Use the same helper on the feed, bounty page and search.</p>
 <figure><img src="img/02-currency.png" alt="Three currency formats" style="max-width:520px"></figure>
 <figure><img src="img/02-currency-wallet.png" alt="Wallet shows both formats on one card"><figcaption>Settings → Wallet (<code>/account/wallet</code>): both formats on the same card</figcaption></figure>
+<figure><img src="img/02-currency-sol.png" alt="SOL amounts in search" style="max-width:580px"><figcaption>Header search suggestions: SOL bounties show raw amounts such as “1.14269 SOL”.</figcaption></figure>
 </article>
 
 <article id="f3" data-sev="Medium" data-page="Settings → Profile">
@@ -504,10 +505,11 @@
 <h3>Steps</h3>
 <ol><li>Open Settings → Wallet and click Send. Close it.</li><li>Click Unlock.</li></ol>
 <h3>What looks wrong</h3>
-<p>Same card, two dialogs, two designs. Send has an 18 px title, 14 px labels, a text “×”, square-cornered buttons (6 px) and a full-width primary button. Unlock has a 16 px title, 12 px labels, an icon close button, a pill-shaped primary button aligned right, and an unstyled browser checkbox. The Post Bounty paywall dialogs use yet another full-width style.</p>
+<p>Same card, two dialogs, two designs. Send has an 18 px title, 14 px labels, a text “×”, square-cornered buttons (6 px) and a full-width primary button. Unlock has a 16 px title, 12 px labels, an icon close button, a pill-shaped primary button aligned right, and an unstyled browser checkbox. The Post Bounty paywall dialogs use yet another full-width style, and the dialog corners are 16 px (Send), 12 px (Unlock) and 24 px (New message).</p>
 <h3>Suggested fix</h3>
 <p class="fix">Build all dialogs from one component: same title size, close button, label size, and primary button shape and position. Style the checkbox to match the app.</p>
 <figure><img src="img/37-wallet-dialogs.png" alt="Wallet dialogs"></figure>
+<figure><img src="img/37-new-message-dialog.png" alt="New message dialog" style="max-width:520px"><figcaption>Messages → New message: 512 px wide with 24 px corners (Send: 448 px, 16 px; Unlock: 448 px, 12 px).</figcaption></figure>
 <figure><img src="img/37-referral-dialog.png" alt="Add referral code dialog" style="max-width:460px"><figcaption>Referrals → Add: a third style (white bordered input, full-width button).</figcaption></figure>
 </article>
 
@@ -823,6 +825,7 @@
 <h3>Suggested fix</h3>
 <p class="fix">Use one visible focus style for every control (for example the green ring used on feed cards) with :focus-visible.</p>
 <figure><img src="img/63-focus-rings.png" alt="Focus rings"></figure>
+<figure><img src="img/63-comment-focus.png" alt="Comment field focus"><figcaption>The comment field on bounty pages has no focus state either.</figcaption></figure>
 </article>
 
 <article id="f64" data-sev="Low" data-page="/messages GIF picker">
@@ -859,6 +862,102 @@
 <h3>Suggested fix</h3>
 <p class="fix">Show applications here (or in a tab next to submissions) and use filter-specific empty text, such as “No pending submissions”.</p>
 <figure><img src="img/66-submissions-filter.png" alt="Submissions filter"></figure>
+</article>
+
+<article id="f67" data-sev="Medium" data-page="Bounty page creator card">
+<h2>67. Two bounties “by Gibwork” show contradicting creator cards</h2>
+<div class="meta">Pages: this bounty vs “Create 1 X Pinned Post” (from <code>/p/gibwork</code>)</div>
+<h3>Steps</h3>
+<ol><li>Open this bounty and look at the creator card.</li><li>Open “Create 1 X Pinned Post”, also by Gibwork.</li></ol>
+<h3>What looks wrong</h3>
+<p>The first card shows a purple verified badge, 116 bounties, 1,601 submissions paid and “High” payout history. The second shows the same name and @gibwork handle with no badge, 1 bounty, 0 paid and “New”, and its Message button is greyed out with no explanation. To a user, the official creator looks like a brand-new, unverified account on one of its own bounties.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Make it clear when a bounty is posted by a Page rather than a person (label or different card), or show the owner’s stats and badge. Explain why Message is disabled.</p>
+<figure><img src="img/67-two-gibworks.png" alt="Two Gibwork cards"></figure>
+</article>
+
+<article id="f68" data-sev="Medium" data-page="Application form">
+<h2>68. The application form uses unstyled browser file pickers and radio buttons</h2>
+<div class="meta">Page: “Create 1 X Pinned Post” → <b>Apply to bounty</b> · browser language Spanish</div>
+<h3>Steps</h3>
+<ol><li>Open the bounty and click Apply to bounty.</li><li>Scroll to the upload and radio questions.</li></ol>
+<h3>What looks wrong</h3>
+<p>The upload fields are the browser’s default file control, so they show “Seleccionar archivo / Ningún archivo seleccionado” in the browser’s language inside an English page, with a square grey button at 16 px. The radio buttons are default browser radios. The helper text also says “Up to 1 files”.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Use a styled upload area (button + drop zone + file list) and styled radios that match the rest of the app. Write “Up to 1 file”.</p>
+<figure><img src="img/68-native-inputs.png" alt="Native inputs"></figure>
+</article>
+
+<article id="f69" data-sev="Low" data-page="Bounty page → application">
+<h2>69. “Apply to bounty” changes look after one click</h2>
+<div class="meta">Page: “Create 1 X Pinned Post”</div>
+<h3>Steps</h3>
+<ol><li>Look at the Apply to bounty button.</li><li>Click it and scroll to the bottom of the form.</li></ol>
+<h3>What looks wrong</h3>
+<p>On the bounty page it is a full-width green pill. The submit button of the form it opens has the same label but is a small grey rectangle with 6 px corners.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Use the same primary button style for both, with a clearer label on the form (for example “Send application”).</p>
+<figure><img src="img/69-apply-button.png" alt="Apply button"></figure>
+</article>
+
+<article id="f70" data-sev="Low" data-page="Bounty comments">
+<h2>70. Reply opens a second, unfocused comment box right above the main one</h2>
+<div class="meta">Page: <code>https://gib.work/tasks/0ca0bb53-fc14-4c0b-9d64-e9990671631a</code> → comments</div>
+<h3>Steps</h3>
+<ol><li>Scroll to the comments and click Reply under any comment.</li></ol>
+<h3>What looks wrong</h3>
+<p>A reply box appears that looks exactly like the main “Write a comment…” box 40 px below it. The cursor isn’t placed in it (focus stays on the Reply link), and nothing shows which comment you are replying to.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Focus the reply box when it opens, indent it or add “Replying to @name”, and give it its own Cancel.</p>
+<figure><img src="img/70-reply-box.png" alt="Reply box"></figure>
+</article>
+
+<article id="f71" data-sev="Medium" data-page="/&lt;unknown user&gt;">
+<h2>71. A profile that doesn’t exist shows a “try again” error</h2>
+<div class="meta">Page: <code>https://gib.work/zzqxvnotauser</code> (any handle that doesn’t exist)</div>
+<h3>Steps</h3>
+<ol><li>Open gib.work/ followed by a handle that doesn’t exist.</li></ol>
+<h3>What looks wrong</h3>
+<p>The page says “Profile unavailable. We couldn’t load this profile. Please try again.” with a “Try again” link. It is not a loading error: the user doesn’t exist, so retrying never helps.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Show a “This profile doesn’t exist” state with a link to search, like the Page not-found screen does.</p>
+<figure><img src="img/71-unknown-profile.png" alt="Unknown profile"></figure>
+</article>
+
+<article id="f72" data-sev="Low" data-page="Not-found screens">
+<h2>72. Unknown profiles, Pages and bounties get three different not-found screens</h2>
+<div class="meta">Pages: <code>/zzqxvnotauser</code>, <code>/p/zzqxvnopage</code>, <code>/tasks/00000000-0000-0000-0000-000000000000</code></div>
+<h3>Steps</h3>
+<ol><li>Open each of the three URLs.</li></ol>
+<h3>What looks wrong</h3>
+<p>The profile shows a left-aligned error card with a green text link. The Page shows a narrow centred card with a grey and a green pill button. The bounty shows a huge gradient “404” with a black button and a text link.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Use one not-found component (title, one line, primary and secondary action) and change only the wording.</p>
+<figure><img src="img/72-not-found.png" alt="Not-found screens"></figure>
+</article>
+
+<article id="f73" data-sev="Low" data-page="Browser tab titles">
+<h2>73. Browser tab titles are generic on key pages and inconsistent elsewhere</h2>
+<div class="meta">Pages: listed in the table (title read from each page in the browser)</div>
+<h3>Steps</h3>
+<ol><li>Open the pages in the table and look at the browser tab.</li></ol>
+<h3>What looks wrong</h3>
+<p>The feed, Post Bounty, Settings and Wallet all use the same marketing title, so several Gibwork tabs can’t be told apart. Referrals uses a lowercase “gibwork”, and profiles use “@basis on Gibwork” while Pages use “Gibwork (@gibwork) | Gibwork”.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Give every page a specific title in one pattern, for example “Post a bounty | Gibwork”, “Wallet | Gibwork”, “Evan (@basis) | Gibwork”.</p>
+<figure><img src="img/73-tab-titles.png" alt="Tab titles"></figure>
+</article>
+
+<article id="f74" data-sev="Low" data-page="/search vs /messages">
+<h2>74. Search uses straight quotes, the New message dialog uses curly ones</h2>
+<div class="meta">Pages: <code>/search?q=design</code> and Messages → New message</div>
+<h3>Steps</h3>
+<ol><li>Search for anything.</li><li>Open Messages → New message and search for a user that doesn’t exist.</li></ol>
+<h3>What looks wrong</h3>
+<p>The search sidebar says Results for "design" with straight quotes; the dialog says No users found matching “zzqxv” with curly quotes.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Use curly quotes (“ ”) everywhere.</p>
+<figure><img src="img/74-quotes.png" alt="Quotes"></figure>
 </article>
 
 <footer>Report by Edk · Every finding reproduced by hand on 18–19 Dec 2026 · Full-resolution PNGs are in <code>/img</code>.</footer>
