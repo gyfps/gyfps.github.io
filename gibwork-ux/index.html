@@ -33,6 +33,8 @@
   figure img { width:100%; height:auto; border:1px solid var(--line); border-radius:8px; display:block; }
   figure + figure { margin-top:10px; }
   figcaption { font-size:13px; color:var(--muted); margin-top:4px; }
+  .fix { font-size:14.5px; color:#22322b; background:#f3f8f5; border-left:3px solid #0a8f5c; padding:8px 12px; border-radius:4px; }
+  .dl a { color:#0a7a4f; font-weight:600; }
   .note { font-size:13px; color:var(--muted); }
   footer { color:var(--muted); font-size:13px; margin-top:40px; }
 </style>
@@ -50,6 +52,8 @@
   <div><b>Tested</b>18–19 Dec 2026, signed in</div>
 </div>
 
+<p class="dl">Also available as a spreadsheet: <a href="findings.csv" download>findings.csv</a> (one row per finding, with page, steps, severity and screenshot links).</p>
+
 <table class="idx">
 <thead><tr><th>#</th><th>Issue</th><th>Page</th><th>Severity</th></tr></thead>
 <tbody id="index"></tbody>
@@ -62,6 +66,8 @@
 <ol><li>Sign in and use a desktop window about 1440 × 790 (viewport ≈ 650–706 px tall).</li><li>Open Post Bounty, add a title and description, go to step 3 (Payment).</li><li>Open Settings → Profile without scrolling.</li><li>Open the UX Bug Hunt bounty page.</li><li>Resize to 1024 px wide and open the feed.</li></ol>
 <h3>What looks wrong</h3>
 <p>The dock is fixed to the bottom-right corner and the page has no bottom padding for it, so it sits on top of whatever reaches that corner: the primary <b>Pay with Card</b> button, <b>Save Changes</b>, the approval-odds bar and its “0 approved · 11 rejected” label, and the <b>Google Play</b> button in the wallet card.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Give the page a bottom padding equal to the dock height (≈ 64 px) while the dock is shown, or collapse it to an icon. Hide it on /404 and wherever a page has a bottom-right CTA.</p>
 <figure><img src="img/01-messaging-dock.png" alt="Messaging dock overlapping content on four pages"></figure>
 <figure><img src="img/01-messaging-dock-full.png" alt="Create bounty step 3, full view"><figcaption>Full view of the step 3 case</figcaption></figure>
 </article>
@@ -73,6 +79,8 @@
 <ol><li>On the feed, the UX Bug Hunt shows <b>$100.00</b>.</li><li>Open it: the reward panel shows <b>$100,00</b> and Minimum Payout <b>$0,50</b>.</li><li>Type “bounty” in the header search: results show <b>12 USDC</b>, <b>25 USDC</b>.</li></ol>
 <h3>What looks wrong</h3>
 <p>The same amount appears as “$100.00” and “$100,00” on two adjacent pages. The bounty page combines a hard-coded “$” with a locale decimal comma, which matches no real locale format. The search dropdown uses a “USDC” suffix without decimals.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Format every amount with one helper, e.g. Intl.NumberFormat(&#x27;en-US&#x27;, {style:&#x27;currency&#x27;, currency:&#x27;USD&#x27;}), or always use “100.00 USDC”. Use the same helper on the feed, bounty page and search.</p>
 <figure><img src="img/02-currency.png" alt="Three currency formats" style="max-width:520px"></figure>
 </article>
 
@@ -83,6 +91,8 @@
 <ol><li>Sign up with an email address (the account gets the email handle as its name, e.g. “edkbuilds7319”).</li><li>Open Settings → Profile without typing anything.</li><li>Optionally type a name with accents, such as “José Núñez”.</li></ol>
 <h3>What looks wrong</h3>
 <p>The Name field is outlined in red with “Name can only contain letters, spaces, dots, hyphens, and apostrophes” before the user has touched it, because the default name contains digits. Accented letters (é, ú, ñ) also trigger the error, although they are letters.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Validate only after the user edits the field (on blur or submit), and allow Unicode letters: /^[\p{L}\p{M} .&#x27;-]+$/u. Don’t pre-fill a default that fails the rule.</p>
 <figure><img src="img/03-name-default.png" alt="Error on first load"><figcaption>On first load, untouched</figcaption></figure>
 <figure><img src="img/03-name-accents.png" alt="Accented name rejected"><figcaption>Accented name (typed, not saved)</figcaption></figure>
 </article>
@@ -94,6 +104,8 @@
 <ol><li>Post Bounty → add title and description → Next → Next.</li></ol>
 <h3>What looks wrong</h3>
 <p>In steps 1–2 the bar holds Back + Next side by side. In step 3 the primary action leaves the bar and “Back” stretches across the full width, so going back becomes the most prominent action. The real CTA is further down the sidebar, where the Messaging dock covers it (#1).</p>
+<h3>Suggested fix</h3>
+<p class="fix">Keep the same two-button bar on every step: Back + “Pay with Card” / “Continue” on step 3, disabled until the form is valid.</p>
 <figure><img src="img/04-step3-row.png" alt="Step 3 action bar"></figure>
 </article>
 
@@ -104,6 +116,8 @@
 <ol><li>Make the browser viewport 1022 px wide and about 440 px tall.</li><li>Open the feed and look at the last card.</li></ol>
 <h3>What looks wrong</h3>
 <p>The floating “+” button sits on top of “13 days left” and the card’s right edge. The list has no bottom padding, so the text stays covered.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Add bottom padding to the feed list for the FAB (≈ 80 px), or hide the FAB in the two-column breakpoint range.</p>
 <figure><img src="img/05-fab-1022.png" alt="FAB overlap"></figure>
 </article>
 
@@ -114,6 +128,8 @@
 <ol><li>Type “bounty” in “Search people and bounties”.</li></ol>
 <h3>What looks wrong</h3>
 <p>The input is 288 px wide but the dropdown is about 575 px, so its right edge lines up with nothing in the header. Some people rows show “@handle” as the subtitle and others a free-text bio. The third bounty row is cut through its subtitle by the footer divider, with no fade or scroll hint.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Match the dropdown width to the input, or align it with the header grid. Always use @handle as the subtitle, and add a bottom fade or shadow when the list scrolls.</p>
 <figure><img src="img/06-search-dropdown.png" alt="Search dropdown"></figure>
 </article>
 
@@ -124,6 +140,8 @@
 <ol><li>Type anything in the header search.</li></ol>
 <h3>What looks wrong</h3>
 <p>The native WebKit cancel button appears in Chrome blue. It isn’t styled and doesn’t match the app’s grey and green palette.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Hide the native cancel button: input[type=search]::-webkit-search-cancel-button { -webkit-appearance: none; }, then render a styled clear icon.</p>
 <figure><img src="img/07-search-clear.png" alt="Native clear icon" style="max-width:600px"></figure>
 </article>
 
@@ -134,6 +152,8 @@
 <ol><li>Open Messages on an account without conversations.</li></ol>
 <h3>What looks wrong</h3>
 <p>The list says “No messages yet”, while the large panel says “Select a conversation — Open any thread on the left…”, pointing to threads that don’t exist.</p>
+<h3>Suggested fix</h3>
+<p class="fix">When the inbox is empty, replace the right panel with one empty state: “No conversations yet” + a “New message” button.</p>
 <figure><img src="img/08-messages-empty.png" alt="Messages empty state"></figure>
 </article>
 
@@ -144,6 +164,8 @@
 <ol><li>Open <code>https://gib.work/settings</code> while signed in.</li></ol>
 <h3>What looks wrong</h3>
 <p>The logo, search, navigation and avatar disappear, but the floating Messaging dock is still shown. The primary “Go back” button is black, while every other primary button in the app is green.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Render the 404 inside the normal app layout (header included), or hide the dock there too. Use the green primary button style.</p>
 <figure><img src="img/09-404.png" alt="404 page"></figure>
 </article>
 
@@ -154,6 +176,8 @@
 <ol><li>Open the feed: the content starts 16 px below the header.</li><li>Open Settings: the content starts 52 px below the header.</li></ol>
 <h3>What looks wrong</h3>
 <p>The top spacing is inconsistent, so the layout jumps down when you enter Settings.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Use the same top padding as the other pages (16 px) on /account/*.</p>
 <figure><img src="img/10-settings-offset.png" alt="Top offset comparison"></figure>
 </article>
 
@@ -164,6 +188,8 @@
 <ol><li>Compare the meta line of the @basis and @gibwork cards.</li></ol>
 <h3>What looks wrong</h3>
 <p>“No application required” is in sentence case, while “Application Required” is in Title Case. The verified badge is green for @basis and purple for @gibwork, and nothing explains the difference.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Use sentence case for both labels (“Application required”). Use one verified-badge colour, or add a tooltip that explains the difference.</p>
 <figure><img src="img/11-feed-labels.png" alt="Feed labels"></figure>
 </article>
 
@@ -174,6 +200,8 @@
 <ol><li>Scroll to the comment by slymyfrhad30 (Persian text).</li></ol>
 <h3>What looks wrong</h3>
 <p>The comment body has computed <code>direction: ltr</code> and no <code>dir="auto"</code>, so the RTL text is left-aligned. Longer RTL comments that mix in numbers or punctuation will display in the wrong order.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Add dir=&quot;auto&quot; to user-generated text (comment body, bounty description) so RTL text aligns right on its own.</p>
 <figure><img src="img/12-rtl-comment.png" alt="RTL comment"></figure>
 </article>
 
@@ -184,6 +212,8 @@
 <ol><li>Open the Payment Method dropdown in step 3.</li></ol>
 <h3>What looks wrong</h3>
 <p>The same option appears as “Card (Stripe)” (selected value), “Pay with card” (menu, lowercase) and “Pay with Card” (button, capitalised). The crypto option reads “Pay with Crypto (USDC)”, but once selected it is shown as “Crypto … USDC”.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Use one label set: “Card (Stripe)” / “Crypto (USDC)” in both the menu and the selected value, and “Pay with card” on the button.</p>
 <figure><img src="img/13-payment-labels.png" alt="Payment method labels"></figure>
 </article>
 
@@ -194,6 +224,8 @@
 <ol><li>Look at the links under the right sidebar.</li></ol>
 <h3>What looks wrong</h3>
 <p>The first row of links overflows, leaving “Support” alone on a second line between two full rows. The footer ends up with three uneven rows.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Let the footer links wrap as one inline list with a consistent gap, or reduce the gap so the first row fits.</p>
 <figure><img src="img/14-footer-wrap.png" alt="Footer wrap" style="max-width:420px"></figure>
 </article>
 
@@ -204,6 +236,8 @@
 <ol><li>On step 1, note the button position, then click Next.</li></ol>
 <h3>What looks wrong</h3>
 <p>The step 2 subtitle wraps to two lines, which pushes the progress bar and the buttons down.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Clamp the step subtitle to one line, or give the subtitle a fixed height so the progress bar and buttons don’t move.</p>
 <figure><img src="img/15-step-shift.png" alt="Step bar shift"></figure>
 </article>
 
@@ -214,6 +248,8 @@
 <ol><li>Compare the wallet card in the feed sidebar with the one on any bounty page.</li></ol>
 <h3>What looks wrong</h3>
 <p>The text is inset 12 px from the card edge on the feed and 20 px on the bounty page, and the heading size differs. The component doesn’t look the same in both places.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Reuse the same wallet-card component, with the same padding and heading size, in both sidebars.</p>
 <figure><img src="img/16-card-padding.png" alt="Card padding" style="max-width:420px"></figure>
 </article>
 
