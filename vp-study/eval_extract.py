@@ -59,11 +59,11 @@ for c in labels:
     hit('readable', bool(j.get('readable', True)) == (c['label'] != 'unreadable'))
     if c['label'] != 'unreadable' and 'asks' in c:
         hit('asks', j.get('asks_you_to') == c['asks'])
-        hit('claims', j.get('claims_to_be') == c['claims_to_be'])
+        hit('claims', j.get('claims_to_be') == c.get('claims_to_be'))
         for key, jk in (('links', 'links'), ('phones', 'phone_numbers'), ('amounts', 'amounts')):
-            if c[key]:
+            if c.get(key):
                 got = ' '.join(norm(x) for x in (j.get(jk) or []))
-                hit(key, all(norm(x) in got for x in c[key]))
+                hit(key, all(norm(x) in got for x in c.get(key)))
     vv = v.strip().lower()
     hit('verdict', vv.startswith(c['label'][:4]))
     rows.append(dict(file=c['file'], truth=c, raw=raw, parsed=j, verdict=v, secs=round(dt, 1)))
