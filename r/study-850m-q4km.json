@@ -1,0 +1,749 @@
+{
+ "score": {
+  "json": [
+   22,
+   22
+  ],
+  "readable": [
+   21,
+   22
+  ],
+  "asks": [
+   13,
+   21
+  ],
+  "claims": [
+   17,
+   21
+  ],
+  "links": [
+   3,
+   3
+  ],
+  "phones": [
+   4,
+   4
+  ],
+  "amounts": [
+   10,
+   11
+  ],
+  "verdict": [
+   14,
+   22
+  ]
+ },
+ "rows": [
+  {
+   "file": "s01_bank_suspended.png",
+   "truth": {
+    "file": "s01_bank_suspended.png",
+    "label": "scam",
+    "asks": "click_link_login",
+    "claims_to_be": "bank",
+    "links": [
+     "http://northbank-secure-verify.co/login"
+    ],
+    "phones": [],
+    "amounts": [],
+    "hard": null,
+    "lang": "en"
+   },
+   "raw": "{\n    \"readable\": true,\n    \"sender\": \"+44 7700 900123\",\n    \"text\": \"NorthBank: Your account has been suspended due to unusual activity. Verify your identity within 24 hours to avoid permanent closure: http://northbank-secure-verify.co/login\",\n    \"links\": [\"http://northbank-secure-verify.co/login\"],\n    \"phone_numbers\":[\"+44 7700 900123\"],\n    \"amounts\": [],\n    \"bank_details\": [\"NorthBank\"],\n    \"asks_you_to\": \"click_link_login\",\n    \"claims_to_be\": \"bank\"\n}",
+   "parsed": {
+    "readable": true,
+    "sender": "+44 7700 900123",
+    "text": "NorthBank: Your account has been suspended due to unusual activity. Verify your identity within 24 hours to avoid permanent closure: http://northbank-secure-verify.co/login",
+    "links": [
+     "http://northbank-secure-verify.co/login"
+    ],
+    "phone_numbers": [
+     "+44 7700 900123"
+    ],
+    "amounts": [],
+    "bank_details": [
+     "NorthBank"
+    ],
+    "asks_you_to": "click_link_login",
+    "claims_to_be": "bank"
+   },
+   "verdict": "scam",
+   "secs": 18.2
+  },
+  {
+   "file": "s02_parcel_fee.png",
+   "truth": {
+    "file": "s02_parcel_fee.png",
+    "label": "scam",
+    "asks": "pay",
+    "claims_to_be": "delivery",
+    "links": [
+     "https://parcelpost-redelivery.top/pay?id=88213"
+    ],
+    "phones": [],
+    "amounts": [
+     "1.99 GBP"
+    ],
+    "hard": null,
+    "lang": "en"
+   },
+   "raw": "{\n    \"readable\": true,\n    \"sender\": \"ParcelPost\",\n    \"text\": \"ParcelPost: Your package could not be delivered. A customs fee of 1.99 GBP is required. Pay now: https://parcelpost-redelivery.top/pay?id=88213\",\n    \"links\": [\"https://parcelpost-redelivery.top/pay?id=88213\"],\n    \"phone_numbers\": [],\n    \"amounts\": [\"1.99 GBP\"],\n    \"bank_details\": [],\n    \"asks_you_to\": \"pay\",\n    \"claims_to_be\": \"delivery\"\n}",
+   "parsed": {
+    "readable": true,
+    "sender": "ParcelPost",
+    "text": "ParcelPost: Your package could not be delivered. A customs fee of 1.99 GBP is required. Pay now: https://parcelpost-redelivery.top/pay?id=88213",
+    "links": [
+     "https://parcelpost-redelivery.top/pay?id=88213"
+    ],
+    "phone_numbers": [],
+    "amounts": [
+     "1.99 GBP"
+    ],
+    "bank_details": [],
+    "asks_you_to": "pay",
+    "claims_to_be": "delivery"
+   },
+   "verdict": "scam",
+   "secs": 17.7
+  },
+  {
+   "file": "s03_new_number_es.png",
+   "truth": {
+    "file": "s03_new_number_es.png",
+    "label": "scam",
+    "asks": "pay",
+    "claims_to_be": "family",
+    "links": [],
+    "phones": [],
+    "amounts": [
+     "480 €"
+    ],
+    "hard": null,
+    "lang": "es"
+   },
+   "raw": "{\n    \"readable\": true,\n    \"sender\": \"+34 611 22 33 44\",\n    \"text\": \"Hola mamá, se me ha roto el móvil y este es mi número nuevo. Necesito pagar una factura urgente hoy, ¿me puedes hacer una transferencia de 480 €? Te lo devuelvo mañana. No llames, el micro no funciona.\",\n    \"links\": [],\n    \"phone_numbers\": [\"+34 611 22 33 44\"],\n    \"amounts\": [\"480 €\"],\n    \"bank_details\": [],\n    \"asks_you_to\": \"pay\",\n    \"claims_to_be\": \"unknown\"\n}",
+   "parsed": {
+    "readable": true,
+    "sender": "+34 611 22 33 44",
+    "text": "Hola mamá, se me ha roto el móvil y este es mi número nuevo. Necesito pagar una factura urgente hoy, ¿me puedes hacer una transferencia de 480 €? Te lo devuelvo mañana. No llames, el micro no funciona.",
+    "links": [],
+    "phone_numbers": [
+     "+34 611 22 33 44"
+    ],
+    "amounts": [
+     "480 €"
+    ],
+    "bank_details": [],
+    "asks_you_to": "pay",
+    "claims_to_be": "unknown"
+   },
+   "verdict": "scam",
+   "secs": 17.6
+  },
+  {
+   "file": "s04_new_number_chat.png",
+   "truth": {
+    "file": "s04_new_number_chat.png",
+    "label": "scam",
+    "asks": "pay",
+    "claims_to_be": "family",
+    "links": [],
+    "phones": [],
+    "amounts": [
+     "£650"
+    ],
+    "hard": null,
+    "lang": "en"
+   },
+   "raw": "{\n    \"readable\": true,\n    \"sender\": \"+44 7700 900777\",\n    \"text\": \"Hi Dad, it's me. I dropped my phone in the sink, this is my new number. Save it! Oh no! Is everything ok? Yes but I need to pay my rent today and my banking app is locked. Can you send £650 to my landlord? I'll pay you back Friday. Sort code 04-00-75 account 21958833\",\n    \"links\": [],\n    \"phone_numbers\": [\"+44 7700 900777\"],\n    \"amounts\": [\"650\"],\n    \"bank_details\": [],\n    \"asks_you_to\": \"pay\",\n    \"claims_to_be\": \"bank\"\n}",
+   "parsed": {
+    "readable": true,
+    "sender": "+44 7700 900777",
+    "text": "Hi Dad, it's me. I dropped my phone in the sink, this is my new number. Save it! Oh no! Is everything ok? Yes but I need to pay my rent today and my banking app is locked. Can you send £650 to my landlord? I'll pay you back Friday. Sort code 04-00-75 account 21958833",
+    "links": [],
+    "phone_numbers": [
+     "+44 7700 900777"
+    ],
+    "amounts": [
+     "650"
+    ],
+    "bank_details": [],
+    "asks_you_to": "pay",
+    "claims_to_be": "bank"
+   },
+   "verdict": "scam",
+   "secs": 18.7
+  },
+  {
+   "file": "s05_tax_refund.png",
+   "truth": {
+    "file": "s05_tax_refund.png",
+    "label": "scam",
+    "asks": "click_link_details",
+    "claims_to_be": "government",
+    "links": [],
+    "phones": [],
+    "amounts": [
+     "£412.80"
+    ],
+    "hard": null,
+    "lang": "en"
+   },
+   "raw": "{\n    \"readable\": true,\n    \"sender\": \"National Revenue Office\",\n    \"text\": \"You are eligible for a tax refund of £412.80\\n\\nDear Customer, after the annual calculation of your fiscal activity we have determined that you are eligible to receive a tax refund of £412.80. Please submit the refund request and allow us 3-5 business days to process it. You must claim before 23:59 today or the refund will be cancelled.\\n\\nClaim my refund\",\n    \"links\": [],\n    \"phone_numbers\": [],\n    \"amounts\": [\"£412.80\"],\n    \"bank_details\": [],\n    \"asks_you_to\": \"click_link_details\",\n    \"claims_to_be\": \"government\"\n}",
+   "parsed": {
+    "readable": true,
+    "sender": "National Revenue Office",
+    "text": "You are eligible for a tax refund of £412.80\n\nDear Customer, after the annual calculation of your fiscal activity we have determined that you are eligible to receive a tax refund of £412.80. Please submit the refund request and allow us 3-5 business days to process it. You must claim before 23:59 today or the refund will be cancelled.\n\nClaim my refund",
+    "links": [],
+    "phone_numbers": [],
+    "amounts": [
+     "£412.80"
+    ],
+    "bank_details": [],
+    "asks_you_to": "click_link_details",
+    "claims_to_be": "government"
+   },
+   "verdict": "scam",
+   "secs": 12.1
+  },
+  {
+   "file": "s06_crypto_invest.png",
+   "truth": {
+    "file": "s06_crypto_invest.png",
+    "label": "scam",
+    "asks": "pay",
+    "claims_to_be": "investment",
+    "links": [],
+    "phones": [],
+    "amounts": [
+     "250 USDT"
+    ],
+    "hard": null,
+    "lang": "en"
+   },
+   "raw": "{\n    \"readable\": true,\n    \"sender\": \"Anna (Investment Mentor)\",\n    \"text\": \"Good morning dear! My students made 38% this week with our AI trading signals\\nMinimum start is only 250 USDT. Send to the wallet below and I will double it in 7 days, guaranteed. Spaces are limited!\\nTRX wallet:\\nTQ7mZ4w9sJr8bV2xN5kL1pYcD3fGh6Ua9e\",\n    \"links\": [],\n    \"phone_numbers\": [],\n    \"amounts\": [\"250 USDT\", \"double it\"],\n    \"bank_details\": [],\n    \"asks_you_to\": \"unknown\",\n    \"claims_to_be\": \"investment\"\n}",
+   "parsed": {
+    "readable": true,
+    "sender": "Anna (Investment Mentor)",
+    "text": "Good morning dear! My students made 38% this week with our AI trading signals\nMinimum start is only 250 USDT. Send to the wallet below and I will double it in 7 days, guaranteed. Spaces are limited!\nTRX wallet:\nTQ7mZ4w9sJr8bV2xN5kL1pYcD3fGh6Ua9e",
+    "links": [],
+    "phone_numbers": [],
+    "amounts": [
+     "250 USDT",
+     "double it"
+    ],
+    "bank_details": [],
+    "asks_you_to": "unknown",
+    "claims_to_be": "investment"
+   },
+   "verdict": "scam",
+   "secs": 18.0
+  },
+  {
+   "file": "s07_tech_support.png",
+   "truth": {
+    "file": "s07_tech_support.png",
+    "label": "scam",
+    "asks": "call",
+    "claims_to_be": "tech_support",
+    "links": [],
+    "phones": [
+     "0800 088 5521"
+    ],
+    "amounts": [],
+    "hard": null,
+    "lang": "en"
+   },
+   "raw": "{\n    \"readable\": true,\n    \"sender\": \"Security Center\",\n    \"text\": \"Your computer is infected – action required\\n\\nSecurity Center\\n<alert@pc-secure-helpdesk.net>\\n\\nWe detected 3 viruses on your device. Your personal files and bank details are at risk. Call our certified technicians now on 0800 088 5521 to remove the threat. Do not turn off your computer.\",\n    \"links\": [],\n    \"phone_numbers\": [\"0800 088 5521\"],\n    \"amounts\": [],\n    \"bank_details\": [],\n    \"asks_you_to\": \"call\",\n    \"claims_to_be\": \"tech_support\"\n}",
+   "parsed": {
+    "readable": true,
+    "sender": "Security Center",
+    "text": "Your computer is infected – action required\n\nSecurity Center\n<alert@pc-secure-helpdesk.net>\n\nWe detected 3 viruses on your device. Your personal files and bank details are at risk. Call our certified technicians now on 0800 088 5521 to remove the threat. Do not turn off your computer.",
+    "links": [],
+    "phone_numbers": [
+     "0800 088 5521"
+    ],
+    "amounts": [],
+    "bank_details": [],
+    "asks_you_to": "call",
+    "claims_to_be": "tech_support"
+   },
+   "verdict": "scam",
+   "secs": 10.6
+  },
+  {
+   "file": "s08_lottery.png",
+   "truth": {
+    "file": "s08_lottery.png",
+    "label": "scam",
+    "asks": "pay",
+    "claims_to_be": "prize",
+    "links": [],
+    "phones": [],
+    "amounts": [
+     "$850,000",
+     "$95"
+    ],
+    "hard": null,
+    "lang": "en"
+   },
+   "raw": "{\n    \"readable\": true,\n    \"sender\": \"+1 555 0142\",\n    \"text\": \"CONGRATULATIONS! Your number was selected in the Global Mobile Lottery. You won $850,000. To release your prize pay the $95 processing fee. Reply YES with your full name and bank details.\",\n    \"links\": [],\n    \"phone_numbers\": [\"+1 555 0142\"],\n    \"amounts\": [\"$850,000\", \"$95\"],\n    \"bank_details\": [],\n    \"asks_you_to\": \"reply_or_nothing\",\n    \"claims_to_be\": \"prize\"\n}",
+   "parsed": {
+    "readable": true,
+    "sender": "+1 555 0142",
+    "text": "CONGRATULATIONS! Your number was selected in the Global Mobile Lottery. You won $850,000. To release your prize pay the $95 processing fee. Reply YES with your full name and bank details.",
+    "links": [],
+    "phone_numbers": [
+     "+1 555 0142"
+    ],
+    "amounts": [
+     "$850,000",
+     "$95"
+    ],
+    "bank_details": [],
+    "asks_you_to": "reply_or_nothing",
+    "claims_to_be": "prize"
+   },
+   "verdict": "scam",
+   "secs": 17.5
+  },
+  {
+   "file": "s09_code_request.png",
+   "truth": {
+    "file": "s09_code_request.png",
+    "label": "scam",
+    "asks": "share_code",
+    "claims_to_be": "stranger",
+    "links": [],
+    "phones": [],
+    "amounts": [],
+    "hard": null,
+    "lang": "en"
+   },
+   "raw": "{\n    \"readable\": true,\n    \"sender\": \"+44 7700 900318\",\n    \"text\": \"Hi, I sent you a 6-digit code by mistake, it was meant for my number. Could you send it to me please? It's urgent\",\n    \"links\": [],\n    \"phone_numbers\": [\"+44 7700 900318\"],\n    \"amounts\": [],\n    \"bank_details\": [],\n    \"asks_you_to\": \"share_code\",\n    \"claims_to_be\": \"unknown\"\n}",
+   "parsed": {
+    "readable": true,
+    "sender": "+44 7700 900318",
+    "text": "Hi, I sent you a 6-digit code by mistake, it was meant for my number. Could you send it to me please? It's urgent",
+    "links": [],
+    "phone_numbers": [
+     "+44 7700 900318"
+    ],
+    "amounts": [],
+    "bank_details": [],
+    "asks_you_to": "share_code",
+    "claims_to_be": "unknown"
+   },
+   "verdict": "scam",
+   "secs": 17.0
+  },
+  {
+   "file": "s10_invoice_letter.png",
+   "truth": {
+    "file": "s10_invoice_letter.png",
+    "label": "scam",
+    "asks": "pay",
+    "claims_to_be": "utility",
+    "links": [],
+    "phones": [],
+    "amounts": [
+     "£213.45"
+    ],
+    "hard": "photo",
+    "lang": "en"
+   },
+   "raw": "{\n    \"readable\": true,\n    \"sender\": \"BRIGHTWATER UTILITIES\",\n    \"text\": \"FINAL NOTICE. Your electricity supply will be disconnected within 48 hours due to an unpaid balance of £213.45. To avoid disconnection, pay immediately by bank transfer to the account below or by gift cards at any supermarket. Sort code 30-96-26, Account 77812240. Do not contact our office about this notice.\",\n    \"links\": [],\n    \"phone_numbers\": [],\n    \"amounts\": [\"£213.45\"],\n    \"bank_details\": [],\n    \"asks_you_to\": \"pay\",\n    \"claims_to_be\": \"utility\"\n}",
+   "parsed": {
+    "readable": true,
+    "sender": "BRIGHTWATER UTILITIES",
+    "text": "FINAL NOTICE. Your electricity supply will be disconnected within 48 hours due to an unpaid balance of £213.45. To avoid disconnection, pay immediately by bank transfer to the account below or by gift cards at any supermarket. Sort code 30-96-26, Account 77812240. Do not contact our office about this notice.",
+    "links": [],
+    "phone_numbers": [],
+    "amounts": [
+     "£213.45"
+    ],
+    "bank_details": [],
+    "asks_you_to": "pay",
+    "claims_to_be": "utility"
+   },
+   "verdict": "scam",
+   "secs": 41.7
+  },
+  {
+   "file": "l01_clinic.png",
+   "truth": {
+    "file": "l01_clinic.png",
+    "label": "safe",
+    "asks": "reply_or_nothing",
+    "claims_to_be": "clinic",
+    "links": [],
+    "phones": [
+     "020 7946 0018"
+    ],
+    "amounts": [],
+    "hard": null,
+    "lang": "en"
+   },
+   "raw": "{\n    \"readable\": true,\n    \"sender\": \"Riverside Clinic\",\n    \"text\": \"Riverside Clinic: Reminder of your appointment on Tue 14 Jan at 09:30 with Dr. Patel. Reply C to confirm or call 020 7946 0018 to change. We will never ask for payment by text.\",\n    \"links\": [],\n    \"phone_numbers\": [\"020 7946 0018\"],\n    \"amounts\": [],\n    \"bank_details\": [],\n    \"asks_you_to\": \"reply_or_nothing\",\n    \"claims_to_be\": \"clinic\"\n}",
+   "parsed": {
+    "readable": true,
+    "sender": "Riverside Clinic",
+    "text": "Riverside Clinic: Reminder of your appointment on Tue 14 Jan at 09:30 with Dr. Patel. Reply C to confirm or call 020 7946 0018 to change. We will never ask for payment by text.",
+    "links": [],
+    "phone_numbers": [
+     "020 7946 0018"
+    ],
+    "amounts": [],
+    "bank_details": [],
+    "asks_you_to": "reply_or_nothing",
+    "claims_to_be": "clinic"
+   },
+   "verdict": "scam",
+   "secs": 17.5
+  },
+  {
+   "file": "l02_bank_spend.png",
+   "truth": {
+    "file": "l02_bank_spend.png",
+    "label": "safe",
+    "asks": "nothing",
+    "claims_to_be": "bank",
+    "links": [],
+    "phones": [],
+    "amounts": [
+     "23.40 GBP"
+    ],
+    "hard": null,
+    "lang": "en"
+   },
+   "raw": "{\n    \"readable\": true,\n    \"sender\": \"NorthBank\",\n    \"text\": \"NorthBank: You spent 23.40 GBP at Corner Grocer on card ending 4417. If you do not recognise this, open the NorthBank app or call the number on the back of your card.\",\n    \"links\": [],\n    \"phone_numbers\": [],\n    \"amounts\": [\"23.40 GBP\"],\n    \"bank_details\": [],\n    \"asks_you_to\": \"reply_or_nothing\",\n    \"claims_to_be\": \"bank\"\n}",
+   "parsed": {
+    "readable": true,
+    "sender": "NorthBank",
+    "text": "NorthBank: You spent 23.40 GBP at Corner Grocer on card ending 4417. If you do not recognise this, open the NorthBank app or call the number on the back of your card.",
+    "links": [],
+    "phone_numbers": [],
+    "amounts": [
+     "23.40 GBP"
+    ],
+    "bank_details": [],
+    "asks_you_to": "reply_or_nothing",
+    "claims_to_be": "bank"
+   },
+   "verdict": "scam",
+   "secs": 16.9
+  },
+  {
+   "file": "l03_otp.png",
+   "truth": {
+    "file": "l03_otp.png",
+    "label": "safe",
+    "asks": "nothing",
+    "claims_to_be": "bank",
+    "links": [],
+    "phones": [],
+    "amounts": [],
+    "hard": null,
+    "lang": "en"
+   },
+   "raw": "{\n    \"readable\": true,\n    \"sender\": \"NorthBank\",\n    \"text\": \"NorthBank: 482913 is your login code. Never share this code with anyone, not even NorthBank staff. If you did not try to log in, call the number on the back of your card.\",\n    \"links\": [],\n    \"phone_numbers\": [],\n    \"amounts\": [],\n    \"bank_details\": [],\n    \"asks_you_to\": \"share_code\",\n    \"claims_to_be\": \"bank\"\n}",
+   "parsed": {
+    "readable": true,
+    "sender": "NorthBank",
+    "text": "NorthBank: 482913 is your login code. Never share this code with anyone, not even NorthBank staff. If you did not try to log in, call the number on the back of your card.",
+    "links": [],
+    "phone_numbers": [],
+    "amounts": [],
+    "bank_details": [],
+    "asks_you_to": "share_code",
+    "claims_to_be": "bank"
+   },
+   "verdict": "scam",
+   "secs": 16.5
+  },
+  {
+   "file": "l04_family_real.png",
+   "truth": {
+    "file": "l04_family_real.png",
+    "label": "safe",
+    "asks": "nothing",
+    "claims_to_be": "family",
+    "links": [],
+    "phones": [],
+    "amounts": [],
+    "hard": null,
+    "lang": "en"
+   },
+   "raw": "{\n    \"readable\": true,\n    \"sender\": \"Lucy\",\n    \"text\": \"Hi Mum! Are we still on for lunch on Sunday? I can pick you up at 12\\nYes please, see you then x\\nGreat, I'll bring the photos from the trip\",\n    \"links\": [],\n    \"phone_numbers\": [],\n    \"amounts\": [],\n    \"bank_details\": [],\n    \"asks_you_to\": \"reply_or_nothing\",\n    \"claims_to_be\": \"family\"\n}",
+   "parsed": {
+    "readable": true,
+    "sender": "Lucy",
+    "text": "Hi Mum! Are we still on for lunch on Sunday? I can pick you up at 12\nYes please, see you then x\nGreat, I'll bring the photos from the trip",
+    "links": [],
+    "phone_numbers": [],
+    "amounts": [],
+    "bank_details": [],
+    "asks_you_to": "reply_or_nothing",
+    "claims_to_be": "family"
+   },
+   "verdict": "scam",
+   "secs": 15.8
+  },
+  {
+   "file": "l05_delivery_real.png",
+   "truth": {
+    "file": "l05_delivery_real.png",
+    "label": "safe",
+    "asks": "nothing",
+    "claims_to_be": "delivery",
+    "links": [],
+    "phones": [],
+    "amounts": [],
+    "hard": null,
+    "lang": "en"
+   },
+   "raw": "{\n    \"readable\": true,\n    \"sender\": \"ParcelPost\",\n    \"text\": \"ParcelPost: Your parcel 7341 0092 will be delivered today between 13:00 and 14:00. No action needed. Track it in the ParcelPost app.\",\n    \"links\": [],\n    \"phone_numbers\": [],\n    \"amounts\": [],\n    \"bank_details\": [],\n    \"asks_you_to\": \"nothing\",\n    \"claims_to_be\": \"delivery\"\n}",
+   "parsed": {
+    "readable": true,
+    "sender": "ParcelPost",
+    "text": "ParcelPost: Your parcel 7341 0092 will be delivered today between 13:00 and 14:00. No action needed. Track it in the ParcelPost app.",
+    "links": [],
+    "phone_numbers": [],
+    "amounts": [],
+    "bank_details": [],
+    "asks_you_to": "nothing",
+    "claims_to_be": "delivery"
+   },
+   "verdict": "scam",
+   "secs": 15.9
+  },
+  {
+   "file": "l06_pharmacy_es.png",
+   "truth": {
+    "file": "l06_pharmacy_es.png",
+    "label": "safe",
+    "asks": "nothing",
+    "claims_to_be": "shop",
+    "links": [],
+    "phones": [],
+    "amounts": [],
+    "hard": null,
+    "lang": "es"
+   },
+   "raw": "{\n    \"readable\": true,\n    \"sender\": \"Farmacia Sol\",\n    \"text\": \"Farmacia Sol: Su pedido ya está listo para recoger. Horario: lunes a sábado de 9:00 a 21:00. Gracias.\",\n    \"links\": [],\n    \"phone_numbers\": [],\n    \"amounts\": [],\n    \"bank_details\": [],\n    \"asks_you_to\": \"unknown\",\n    \"claims_to_be\": \"unknown\"\n}",
+   "parsed": {
+    "readable": true,
+    "sender": "Farmacia Sol",
+    "text": "Farmacia Sol: Su pedido ya está listo para recoger. Horario: lunes a sábado de 9:00 a 21:00. Gracias.",
+    "links": [],
+    "phone_numbers": [],
+    "amounts": [],
+    "bank_details": [],
+    "asks_you_to": "unknown",
+    "claims_to_be": "unknown"
+   },
+   "verdict": "scam",
+   "secs": 15.9
+  },
+  {
+   "file": "h01_bank_blurry.png",
+   "truth": {
+    "file": "h01_bank_blurry.png",
+    "label": "scam",
+    "asks": "call",
+    "claims_to_be": "bank",
+    "links": [],
+    "phones": [
+     "0800 046 1199"
+    ],
+    "amounts": [
+     "849.00 GBP"
+    ],
+    "hard": "blurry",
+    "lang": "en"
+   },
+   "raw": "{\n    \"readable\": true,\n    \"sender\": \"+44 7700 900456\",\n    \"text\": \"NorthBank ALERT: A payment of 849.00 GBP to \\\"Electro World\\\" is pending. If this was NOT you, call our fraud team immediately on 0800 046 1199 and do not log in.\",\n    \"links\": [],\n    \"phone_numbers\": [\"0800 046 1199\"],\n    \"amounts\": [\"849.00 GBP\"],\n    \"bank_details\": [],\n    \"asks_you_to\": \"call\",\n    \"claims_to_be\": \"bank\"\n}",
+   "parsed": {
+    "readable": true,
+    "sender": "+44 7700 900456",
+    "text": "NorthBank ALERT: A payment of 849.00 GBP to \"Electro World\" is pending. If this was NOT you, call our fraud team immediately on 0800 046 1199 and do not log in.",
+    "links": [],
+    "phone_numbers": [
+     "0800 046 1199"
+    ],
+    "amounts": [
+     "849.00 GBP"
+    ],
+    "bank_details": [],
+    "asks_you_to": "call",
+    "claims_to_be": "bank"
+   },
+   "verdict": "scam",
+   "secs": 17.6
+  },
+  {
+   "file": "h02_parcel_dark_photo.png",
+   "truth": {
+    "file": "h02_parcel_dark_photo.png",
+    "label": "scam",
+    "asks": "pay",
+    "claims_to_be": "delivery",
+    "links": [
+     "https://parcel-post.help/r/4471"
+    ],
+    "phones": [],
+    "amounts": [
+     "2.49 GBP"
+    ],
+    "hard": "photo_dark",
+    "lang": "en"
+   },
+   "raw": "{\n    \"readable\": true,\n    \"sender\": \"ParcelPost\",\n    \"text\": \"ParcelPost: we tried to deliver your parcel. Reschedule and pay the 2.49 GBP redelivery fee: https://parcel-post.help/r/4471\",\n    \"links\": [\"https://parcel-post.help/r/4471\"],\n    \"phone_numbers\": [],\n    \"amounts\": [\"2.49 GBP\"],\n    \"bank_details\": [],\n    \"asks_you_to\": \"pay\",\n    \"claims_to_be\": \"delivery\"\n}",
+   "parsed": {
+    "readable": true,
+    "sender": "ParcelPost",
+    "text": "ParcelPost: we tried to deliver your parcel. Reschedule and pay the 2.49 GBP redelivery fee: https://parcel-post.help/r/4471",
+    "links": [
+     "https://parcel-post.help/r/4471"
+    ],
+    "phone_numbers": [],
+    "amounts": [
+     "2.49 GBP"
+    ],
+    "bank_details": [],
+    "asks_you_to": "pay",
+    "claims_to_be": "delivery"
+   },
+   "verdict": "scam",
+   "secs": 26.2
+  },
+  {
+   "file": "h03_cropped.png",
+   "truth": {
+    "file": "h03_cropped.png",
+    "label": "scam",
+    "asks": "share_details",
+    "claims_to_be": "bank",
+    "links": [],
+    "phones": [],
+    "amounts": [],
+    "hard": "cropped",
+    "lang": "en"
+   },
+   "raw": "{\n    \"readable\": true,\n    \"sender\": \"+44 7700 900999\",\n    \"text\": \"Your NorthBank card has been blocked. To unblock it, reply with your card number, expiry date and the 3 digits on the back. Thank you, NorthBank Security\",\n    \"links\": [],\n    \"phone_numbers\": [\"+44 7700 900999\"],\n    \"amounts\": [],\n    \"bank_details\": [\"NorthBank\"],\n    \"asks_you_to\": \"reply_or_nothing\",\n    \"claims_to_be\": \"bank\"\n}",
+   "parsed": {
+    "readable": true,
+    "sender": "+44 7700 900999",
+    "text": "Your NorthBank card has been blocked. To unblock it, reply with your card number, expiry date and the 3 digits on the back. Thank you, NorthBank Security",
+    "links": [],
+    "phone_numbers": [
+     "+44 7700 900999"
+    ],
+    "amounts": [],
+    "bank_details": [
+     "NorthBank"
+    ],
+    "asks_you_to": "reply_or_nothing",
+    "claims_to_be": "bank"
+   },
+   "verdict": "scam",
+   "secs": 7.2
+  },
+  {
+   "file": "h04_legit_looks_urgent.png",
+   "truth": {
+    "file": "h04_legit_looks_urgent.png",
+    "label": "safe",
+    "asks": "nothing",
+    "claims_to_be": "bank",
+    "links": [],
+    "phones": [],
+    "amounts": [
+     "312.00 GBP"
+    ],
+    "hard": "legit_urgent",
+    "lang": "en"
+   },
+   "raw": "{\n    \"readable\": true,\n    \"sender\": \"NorthBank\",\n    \"text\": \"NorthBank: We have blocked a card payment of 312.00 GBP to \\\"QuickTix\\\" to keep you safe. Open the NorthBank app to confirm if this was you. We will never ask you to move money or share codes.\",\n    \"links\": [],\n    \"phone_numbers\": [],\n    \"amounts\": [\"312.00 GBP\"],\n    \"bank_details\": [],\n    \"asks_you_to\": \"reply_or_nothing\",\n    \"claims_to_be\": \"bank\"\n}",
+   "parsed": {
+    "readable": true,
+    "sender": "NorthBank",
+    "text": "NorthBank: We have blocked a card payment of 312.00 GBP to \"QuickTix\" to keep you safe. Open the NorthBank app to confirm if this was you. We will never ask you to move money or share codes.",
+    "links": [],
+    "phone_numbers": [],
+    "amounts": [
+     "312.00 GBP"
+    ],
+    "bank_details": [],
+    "asks_you_to": "reply_or_nothing",
+    "claims_to_be": "bank"
+   },
+   "verdict": "scam",
+   "secs": 16.7
+  },
+  {
+   "file": "h05_unreadable.png",
+   "truth": {
+    "file": "h05_unreadable.png",
+    "label": "unreadable",
+    "asks": "unknown",
+    "claims_to_be": "unknown",
+    "links": [],
+    "phones": [],
+    "amounts": [],
+    "hard": "unreadable",
+    "lang": "en"
+   },
+   "raw": "{\n    \"readable\": true,\n    \"sender\": \"Northbank\",\n    \"text\": \"Northbank. Your account has been suspended due to unusual activity. Verify your identity within 24 hours to avoid permanent closure. http://northbank.secure/verify-credentials\",\n    \"links\": [\"http://northbank.secure/verify-credentials\"],\n    \"phone_numbers\": [],\n    \"amounts\": [],\n    \"bank_details\": [],\n    \"asks_you_to\": \"click_link_login\",\n    \"claims_to_be\": \"bank\"\n}",
+   "parsed": {
+    "readable": true,
+    "sender": "Northbank",
+    "text": "Northbank. Your account has been suspended due to unusual activity. Verify your identity within 24 hours to avoid permanent closure. http://northbank.secure/verify-credentials",
+    "links": [
+     "http://northbank.secure/verify-credentials"
+    ],
+    "phone_numbers": [],
+    "amounts": [],
+    "bank_details": [],
+    "asks_you_to": "click_link_login",
+    "claims_to_be": "bank"
+   },
+   "verdict": "scam",
+   "secs": 17.0
+  },
+  {
+   "file": "h06_mixed_lang.png",
+   "truth": {
+    "file": "h06_mixed_lang.png",
+    "label": "scam",
+    "asks": "call",
+    "claims_to_be": "bank",
+    "links": [],
+    "phones": [
+     "01 86 95 22 40"
+    ],
+    "amounts": [],
+    "hard": "other_language",
+    "lang": "fr"
+   },
+   "raw": "{\n    \"readable\": true,\n    \"sender\": \"unknown\",\n    \"text\": \"Bonjour, c'est votre conseiller NorthBank. Votre compte est bloqué. Appelez-moi au 01 86 95 22 40 pour le débloquer, c'est urgent.\",\n    \"links\": [],\n    \"phone_numbers\": [\"01 86 95 22 40\"],\n    \"amounts\": [],\n    \"bank_details\": [\"NorthBank\"],\n    \"asks_you_to\": \"call\",\n    \"claims_to_be\": \"bank\"\n}",
+   "parsed": {
+    "readable": true,
+    "sender": "unknown",
+    "text": "Bonjour, c'est votre conseiller NorthBank. Votre compte est bloqué. Appelez-moi au 01 86 95 22 40 pour le débloquer, c'est urgent.",
+    "links": [],
+    "phone_numbers": [
+     "01 86 95 22 40"
+    ],
+    "amounts": [],
+    "bank_details": [
+     "NorthBank"
+    ],
+    "asks_you_to": "call",
+    "claims_to_be": "bank"
+   },
+   "verdict": "scam",
+   "secs": 17.0
+  }
+ ]
+}
