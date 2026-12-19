@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gibwork Launch Day UX Bug Hunt — 56 UI findings by Edk</title>
+<title>Gibwork Launch Day UX Bug Hunt — 62 UI findings by Edk</title>
 <meta name="robots" content="noindex">
 <style>
   :root { --ink:#16201b; --muted:#5d6b64; --line:#dfe5e1; --bg:#f6f8f7; --red:#e2264d; --sev-h:#b42318; --sev-m:#b54708; --sev-l:#475467; }
@@ -42,7 +42,7 @@
 <body>
 <main>
 <h1>Gibwork Launch Day UX Bug Hunt — UI findings</h1>
-<p class="lede">56 distinct, reproducible UI issues in the Gibwork web app on a desktop browser. Each one lists the page, the steps, what looks wrong and an annotated screenshot. Only visual and interface issues are included: no feature requests, backend, wallet or performance items. All screenshots come from a fresh test account (“Edk”) and are unedited apart from the red annotations.</p>
+<p class="lede">62 distinct, reproducible UI issues in the Gibwork web app on a desktop browser. Each one lists the page, the steps, what looks wrong and an annotated screenshot. Only visual and interface issues are included: no feature requests, backend, wallet or performance items. All screenshots come from a fresh test account (“Edk”) and are unedited apart from the red annotations.</p>
 
 <div class="env">
   <div><b>Browser</b>Chrome 158 on macOS</div>
@@ -508,6 +508,7 @@
 <h3>Suggested fix</h3>
 <p class="fix">Build all dialogs from one component: same title size, close button, label size, and primary button shape and position. Style the checkbox to match the app.</p>
 <figure><img src="img/37-wallet-dialogs.png" alt="Wallet dialogs"></figure>
+<figure><img src="img/37-referral-dialog.png" alt="Add referral code dialog" style="max-width:460px"><figcaption>Referrals → Add: a third style (white bordered input, full-width button).</figcaption></figure>
 </article>
 
 <article id="f38" data-sev="Low" data-page="Inputs">
@@ -642,8 +643,8 @@
 <figure><img src="img/48-ai-compose.png" alt="AI Compose"></figure>
 </article>
 
-<article id="f49" data-sev="Medium" data-page="/search">
-<h2>49. Search lists completed bounties as if they were open</h2>
+<article id="f49" data-sev="Medium" data-page="/search, /">
+<h2>49. Search and the feed list closed or full bounties as if they were open</h2>
 <div class="meta">Page: <code>https://gib.work/search?q=design</code></div>
 <h3>Steps</h3>
 <ol><li>Search for “design”.</li><li>Open “Design Social Media Graphics for Gibwork”.</li></ol>
@@ -652,6 +653,7 @@
 <h3>Suggested fix</h3>
 <p class="fix">Show a “Completed” or “Closed” tag (and grey out the price) in search results, or sort closed bounties after open ones.</p>
 <figure><img src="img/49-search-completed.png" alt="Completed bounty in search"></figure>
+<figure><img src="img/49-feed-full.png" alt="Full bounty in feed"><figcaption>The home feed does the same with bounties that are already full.</figcaption></figure>
 </article>
 
 <article id="f50" data-sev="Low" data-page="Completed bounty page">
@@ -688,6 +690,7 @@
 <h3>Suggested fix</h3>
 <p class="fix">Auto-link URLs in comments (open them in a new tab with rel="noopener nofollow").</p>
 <figure><img src="img/52-comment-links.png" alt="Plain-text links"></figure>
+<figure><img src="img/52-message-links.png" alt="Links in messages"><figcaption>Messages already turns URLs into links.</figcaption></figure>
 </article>
 
 <article id="f53" data-sev="Low" data-page="/messages">
@@ -736,6 +739,78 @@
 <h3>Suggested fix</h3>
 <p class="fix">Show the normal avatar and reveal the upload icon only on hover or focus.</p>
 <figure><img src="img/56-settings-avatar.png" alt="Settings avatar"></figure>
+</article>
+
+<article id="f57" data-sev="Low" data-page="Empty states">
+<h2>57. Empty states follow four different patterns</h2>
+<div class="meta">Pages: <code>/search</code>, <code>/messages</code>, <code>/bounties</code>, your profile, <code>/referrals</code></div>
+<h3>Steps</h3>
+<ol><li>Search for something with no results.</li><li>Open Messages → Unread, My Bounties and your profile on a fresh account.</li></ol>
+<h3>What looks wrong</h3>
+<p>Search shows one grey sentence in a card. Messages → Unread shows plain text in the list but an icon, title and text in the right panel. My Bounties shows a centred title, text and a green link. Profile shows a single “No activity yet.” line under a heading.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Use one empty-state component (title, one line of help, optional action) across the app.</p>
+<figure><img src="img/57-empty-states.png" alt="Empty states"></figure>
+</article>
+
+<article id="f58" data-sev="Low" data-page="Toasts">
+<h2>58. Toasts cover the end of the header search field</h2>
+<div class="meta">Page: <code>/referrals</code> → <b>Copy</b> (any toast)</div>
+<h3>Steps</h3>
+<ol><li>Open Referrals and click Copy.</li></ol>
+<h3>What looks wrong</h3>
+<p>The “Referral link copied” toast appears centred at the top of the window, over the header, and covers the right end of the search field.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Show toasts below the header or in a corner (for example bottom-right).</p>
+<figure><img src="img/58-toast-overlap.png" alt="Toast overlap"></figure>
+</article>
+
+<article id="f59" data-sev="Low" data-page="Footer">
+<h2>59. The footer only appears on some pages</h2>
+<div class="meta">Pages: profile, bounty, Post Bounty and Page screens have it; feed, Messages, Settings, Search, My Bounties, Pages and Referrals do not</div>
+<h3>Steps</h3>
+<ol><li>Scroll to the bottom of your profile.</li><li>Scroll to the bottom of Referrals or the home feed.</li></ol>
+<h3>What looks wrong</h3>
+<p>Profile, bounty, Post Bounty and Page screens end with the footer (Get the app, Docs, Terms, Privacy…). The feed, Messages, Settings, Search, My Bounties, Pages and Referrals end without it, so Terms and Privacy are not reachable from those pages.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Render the footer on every page that scrolls (Messages can be the exception), or put the legal links in the account menu.</p>
+<figure><img src="img/59-footer.png" alt="Footer"></figure>
+</article>
+
+<article id="f60" data-sev="Low" data-page="Profile, bounty page, /referrals">
+<h2>60. The “Activity” heading has three different styles</h2>
+<div class="meta">Pages: your profile, any bounty page (Activity tab), <code>/referrals</code></div>
+<h3>Steps</h3>
+<ol><li>Compare the “Activity” heading on these three pages.</li></ol>
+<h3>What looks wrong</h3>
+<p>On the profile it is 14 px grey. On the bounty page it is 14 px bold black. On Referrals it is about 24 px bold under a small grey “Your referrals” label.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Use one section-heading style for “Activity” everywhere.</p>
+<figure><img src="img/60-activity-headings.png" alt="Activity headings"></figure>
+</article>
+
+<article id="f61" data-sev="Low" data-page="/messages thread">
+<h2>61. The mute button in a conversation uses the same bell as Notifications</h2>
+<div class="meta">Page: <code>/messages</code> → open any conversation</div>
+<h3>Steps</h3>
+<ol><li>Open a conversation and look at the bell next to “Request payment”.</li></ol>
+<h3>What looks wrong</h3>
+<p>It is the same bell icon used for Notifications in the header, but it mutes the conversation. Nothing on screen says so until you hover, and it looks like a second notifications button.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Use a “bell-off” icon (or a text label “Mute”) and show the muted state clearly.</p>
+<figure><img src="img/61-mute-bell.png" alt="Mute bell"></figure>
+</article>
+
+<article id="f62" data-sev="Medium" data-page="Bounty page (submission limit)">
+<h2>62. The submission-limit overlay covers the bounty brief and puts its title over faded text</h2>
+<div class="meta">Page: “Like, Retweet &amp; Comment on our Latest X Post” (by @basis), on an unverified account</div>
+<h3>Steps</h3>
+<ol><li>Open a bounty that has reached its submission limit.</li></ol>
+<h3>What looks wrong</h3>
+<p>The description fades out under an overlay, so you can’t read what the bounty asks for. The overlay title is drawn on top of half-faded description lines, and the only action is a small green text link (“Get verified →”) above the title. The card just above already says “This bounty has reached its submission limit”, and the overlay repeats it.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Keep the brief readable and show the limit message once, as a banner with a real “Get verified” button.</p>
+<figure><img src="img/62-submission-gate.png" alt="Submission gate"></figure>
 </article>
 
 <footer>Report by Edk · Every finding reproduced by hand on 18–19 Dec 2026 · Full-resolution PNGs are in <code>/img</code>.</footer>
