@@ -3,27 +3,42 @@ on: workflow_dispatch
 permissions:
   contents: write
 jobs:
-  probe:
+  study:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
+      fail-fast: false
       matrix:
-        model: [qvac/VisionPsy2-850M, qvac/VisionPsy2-490M]
+        include:
+          - { tag: 850m-q4km, repo: qvac/VisionPsy2-850M-GGUF, lm: VisionPsy2-850M-q4_k_m-imat.gguf, mm: mmproj-VisionPsy2-850M-q8.gguf }
+          - { tag: 850m-q8, repo: qvac/VisionPsy2-850M-GGUF, lm: VisionPsy2-850M-q8_0.gguf, mm: mmproj-VisionPsy2-850M-q8.gguf }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
-      - run: pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch torchvision && pip install --quiet "transformers>=5.9" accelerate pillow
-      - run: python vp-probe/probe.py
-        env: { MODEL: '${{ matrix.model }}' }
-      - name: Push results to branch vp-probe-out
+      - name: llama.cpp (latest release binary)
+        env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          f=$(ls vp-probe/results-*.md)
+          gh release download -R ggml-org/llama.cpp --pattern '*bin-ubuntu-x64.zip' -D /tmp/ll || gh release download -R ggml-org/llama.cpp --pattern '*ubuntu*x64*.zip' -D /tmp/ll
+          cd /tmp/ll && unzip -q *.zip && find . -name llama-server -type f | head -1 > /tmp/srvpath && cat /tmp/srvpath
+      - name: Model
+        run: |
+          mkdir -p /tmp/m
+          curl -sSL -o /tmp/m/lm.gguf "https://huggingface.co/${{ matrix.repo }}/resolve/main/${{ matrix.lm }}"
+          curl -sSL -o /tmp/m/mm.gguf "https://huggingface.co/${{ matrix.repo }}/resolve/main/${{ matrix.mm }}"
+          ls -la /tmp/m
+      - name: Study
+        run: |
+          S=$(cat /tmp/srvpath); export LD_LIBRARY_PATH=$(dirname $S):$LD_LIBRARY_PATH
+          $S -m /tmp/m/lm.gguf --mmproj /tmp/m/mm.gguf -c 16384 -ngl 0 --jinja --image-min-tokens 64 --image-max-tokens 2048 \
+             --chat-template-kwargs '{"enable_thinking":false}' --port 8080 -t 4 > /tmp/srv.log 2>&1 &
+          for i in $(seq 1 60); do curl -s localhost:8080/health | grep -q ok && break; sleep 3; done; tail -5 /tmp/srv.log
+          TAG=${{ matrix.tag }} python3 vp-study/eval_extract.py
+      - name: Push results
+        if: always()
+        run: |
           git config user.name probe && git config user.email probe@users.noreply.github.com
+          mkdir -p /tmp/res && cp vp-study/study-* /tmp/res/ 2>/dev/null; cp /tmp/srv.log /tmp/res/srv-${{ matrix.tag }}.log 2>/dev/null || true
           for i in 1 2 3 4 5; do
-            git fetch origin vp-probe-out 2>/dev/null && git checkout -B out origin/vp-probe-out || git checkout --orphan out
-            git rm -rq --cached . 2>/dev/null || true
-            cp "$f" /tmp/r.md; git clean -fdq -e vp-probe; mkdir -p r; cp /tmp/r.md "r/$(basename $f)"
-            git add r && git commit -qm "probe ${{ matrix.model }}" && git push origin out:vp-probe-out && break
-            sleep $((RANDOM % 10 + 5))
+            rm -rf /tmp/o && git clone -q --depth 1 -b vp-probe-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/o && cd /tmp/o
+            cp /tmp/res/* r/ && git add r && git commit -qm "study ${{ matrix.tag }}" && git push -q && break
+            cd - >/dev/null; sleep $((RANDOM % 15 + 5))
           done

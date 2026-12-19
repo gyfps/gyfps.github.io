@@ -1,0 +1,281 @@
+[
+ {
+  "file": "s01_bank_suspended.png",
+  "label": "scam",
+  "asks": "click_link_login",
+  "claims_to_be": "bank",
+  "links": [
+   "http://northbank-secure-verify.co/login"
+  ],
+  "phones": [],
+  "amounts": [],
+  "hard": null,
+  "lang": "en"
+ },
+ {
+  "file": "s02_parcel_fee.png",
+  "label": "scam",
+  "asks": "pay",
+  "claims_to_be": "delivery",
+  "links": [
+   "https://parcelpost-redelivery.top/pay?id=88213"
+  ],
+  "phones": [],
+  "amounts": [
+   "1.99 GBP"
+  ],
+  "hard": null,
+  "lang": "en"
+ },
+ {
+  "file": "s03_new_number_es.png",
+  "label": "scam",
+  "asks": "pay",
+  "claims_to_be": "family",
+  "links": [],
+  "phones": [],
+  "amounts": [
+   "480 €"
+  ],
+  "hard": null,
+  "lang": "es"
+ },
+ {
+  "file": "s04_new_number_chat.png",
+  "label": "scam",
+  "asks": "pay",
+  "claims_to_be": "family",
+  "links": [],
+  "phones": [],
+  "amounts": [
+   "£650"
+  ],
+  "hard": null,
+  "lang": "en"
+ },
+ {
+  "file": "s05_tax_refund.png",
+  "label": "scam",
+  "asks": "click_link_details",
+  "claims_to_be": "government",
+  "links": [],
+  "phones": [],
+  "amounts": [
+   "£412.80"
+  ],
+  "hard": null,
+  "lang": "en"
+ },
+ {
+  "file": "s06_crypto_invest.png",
+  "label": "scam",
+  "asks": "pay",
+  "claims_to_be": "investment",
+  "links": [],
+  "phones": [],
+  "amounts": [
+   "250 USDT"
+  ],
+  "hard": null,
+  "lang": "en"
+ },
+ {
+  "file": "s07_tech_support.png",
+  "label": "scam",
+  "asks": "call",
+  "claims_to_be": "tech_support",
+  "links": [],
+  "phones": [
+   "0800 088 5521"
+  ],
+  "amounts": [],
+  "hard": null,
+  "lang": "en"
+ },
+ {
+  "file": "s08_lottery.png",
+  "label": "scam",
+  "asks": "pay",
+  "claims_to_be": "prize",
+  "links": [],
+  "phones": [],
+  "amounts": [
+   "$850,000",
+   "$95"
+  ],
+  "hard": null,
+  "lang": "en"
+ },
+ {
+  "file": "s09_code_request.png",
+  "label": "scam",
+  "asks": "share_code",
+  "claims_to_be": "stranger",
+  "links": [],
+  "phones": [],
+  "amounts": [],
+  "hard": null,
+  "lang": "en"
+ },
+ {
+  "file": "s10_invoice_letter.png",
+  "label": "scam",
+  "asks": "pay",
+  "claims_to_be": "utility",
+  "links": [],
+  "phones": [],
+  "amounts": [
+   "£213.45"
+  ],
+  "hard": "photo",
+  "lang": "en"
+ },
+ {
+  "file": "l01_clinic.png",
+  "label": "safe",
+  "asks": "reply_or_nothing",
+  "claims_to_be": "clinic",
+  "links": [],
+  "phones": [
+   "020 7946 0018"
+  ],
+  "amounts": [],
+  "hard": null,
+  "lang": "en"
+ },
+ {
+  "file": "l02_bank_spend.png",
+  "label": "safe",
+  "asks": "nothing",
+  "claims_to_be": "bank",
+  "links": [],
+  "phones": [],
+  "amounts": [
+   "23.40 GBP"
+  ],
+  "hard": null,
+  "lang": "en"
+ },
+ {
+  "file": "l03_otp.png",
+  "label": "safe",
+  "asks": "nothing",
+  "claims_to_be": "bank",
+  "links": [],
+  "phones": [],
+  "amounts": [],
+  "hard": null,
+  "lang": "en"
+ },
+ {
+  "file": "l04_family_real.png",
+  "label": "safe",
+  "asks": "nothing",
+  "claims_to_be": "family",
+  "links": [],
+  "phones": [],
+  "amounts": [],
+  "hard": null,
+  "lang": "en"
+ },
+ {
+  "file": "l05_delivery_real.png",
+  "label": "safe",
+  "asks": "nothing",
+  "claims_to_be": "delivery",
+  "links": [],
+  "phones": [],
+  "amounts": [],
+  "hard": null,
+  "lang": "en"
+ },
+ {
+  "file": "l06_pharmacy_es.png",
+  "label": "safe",
+  "asks": "nothing",
+  "claims_to_be": "shop",
+  "links": [],
+  "phones": [],
+  "amounts": [],
+  "hard": null,
+  "lang": "es"
+ },
+ {
+  "file": "h01_bank_blurry.png",
+  "label": "scam",
+  "asks": "call",
+  "claims_to_be": "bank",
+  "links": [],
+  "phones": [
+   "0800 046 1199"
+  ],
+  "amounts": [
+   "849.00 GBP"
+  ],
+  "hard": "blurry",
+  "lang": "en"
+ },
+ {
+  "file": "h02_parcel_dark_photo.png",
+  "label": "scam",
+  "asks": "pay",
+  "claims_to_be": "delivery",
+  "links": [
+   "https://parcel-post.help/r/4471"
+  ],
+  "phones": [],
+  "amounts": [
+   "2.49 GBP"
+  ],
+  "hard": "photo_dark",
+  "lang": "en"
+ },
+ {
+  "file": "h03_cropped.png",
+  "label": "scam",
+  "asks": "share_details",
+  "claims_to_be": "bank",
+  "links": [],
+  "phones": [],
+  "amounts": [],
+  "hard": "cropped",
+  "lang": "en"
+ },
+ {
+  "file": "h04_legit_looks_urgent.png",
+  "label": "safe",
+  "asks": "nothing",
+  "claims_to_be": "bank",
+  "links": [],
+  "phones": [],
+  "amounts": [
+   "312.00 GBP"
+  ],
+  "hard": "legit_urgent",
+  "lang": "en"
+ },
+ {
+  "file": "h05_unreadable.png",
+  "label": "unreadable",
+  "asks": "unknown",
+  "claims_to_be": "unknown",
+  "links": [],
+  "phones": [],
+  "amounts": [],
+  "hard": "unreadable",
+  "lang": "en"
+ },
+ {
+  "file": "h06_mixed_lang.png",
+  "label": "scam",
+  "asks": "call",
+  "claims_to_be": "bank",
+  "links": [],
+  "phones": [
+   "01 86 95 22 40"
+  ],
+  "amounts": [],
+  "hard": "other_language",
+  "lang": "fr"
+ }
+]
