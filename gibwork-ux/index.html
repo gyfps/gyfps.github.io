@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gibwork Launch Day UX Bug Hunt — 20 UI findings by Edk</title>
+<title>Gibwork Launch Day UX Bug Hunt — 30 UI findings by Edk</title>
 <meta name="robots" content="noindex">
 <style>
   :root { --ink:#16201b; --muted:#5d6b64; --line:#dfe5e1; --bg:#f6f8f7; --red:#e2264d; --sev-h:#b42318; --sev-m:#b54708; --sev-l:#475467; }
@@ -42,14 +42,14 @@
 <body>
 <main>
 <h1>Gibwork Launch Day UX Bug Hunt — UI findings</h1>
-<p class="lede">20 distinct, reproducible UI issues in the Gibwork web app on a desktop browser. Each one lists the page, the steps, what looks wrong and an annotated screenshot. Only visual and interface issues are included: no feature requests, backend, wallet or performance items. All screenshots come from a fresh test account (“Edk”) and are unedited apart from the red annotations.</p>
+<p class="lede">30 distinct, reproducible UI issues in the Gibwork web app on a desktop browser. Each one lists the page, the steps, what looks wrong and an annotated screenshot. Only visual and interface issues are included: no feature requests, backend, wallet or performance items. All screenshots come from a fresh test account (“Edk”) and are unedited apart from the red annotations.</p>
 
 <div class="env">
   <div><b>Browser</b>Chrome 158 on macOS</div>
   <div><b>Main viewport</b>1440 × 650–706 CSS px, DPR 2</div>
   <div><b>Also checked</b>1024 × 457, 1022 × 642 and 1022 × 729</div>
   <div><b>Browser locale</b>es-ES (relevant to #2)</div>
-  <div><b>Tested</b>18–19 Dec 2026, signed in</div>
+  <div><b>Tested</b>18–19 Dec 2026, signed in, fresh account</div>
   <div><b>Account</b>Fresh test account, no wallet</div>
 </div>
 
@@ -144,7 +144,8 @@
 <p>The native WebKit cancel button appears in Chrome blue. It isn’t styled and doesn’t match the app’s grey and green palette.</p>
 <h3>Suggested fix</h3>
 <p class="fix">Hide the native cancel button: input[type=search]::-webkit-search-cancel-button { -webkit-appearance: none; }, then render a styled clear icon.</p>
-<figure><img src="img/07-search-clear.png" alt="Native clear icon" style="max-width:600px"></figure>
+<figure><img src="img/07-search-clear.png" alt="Native clear icon" style="max-width:600px"><figcaption>Header search: native blue “×”</figcaption></figure>
+<figure><img src="img/07-dialog-clear.png" alt="Styled clear icon in New message dialog" style="max-width:600px"><figcaption>Messages → New message: the app’s own grey “×”, so the header search is the odd one out</figcaption></figure>
 </article>
 
 <article id="f8" data-sev="Low" data-page="/messages">
@@ -302,6 +303,126 @@
 <h3>Suggested fix</h3>
 <p class="fix">When a single-type filter is active, list all results (or a full page of them) instead of the 2-item preview.</p>
 <figure><img src="img/20-filter-truncated.png" alt="Filter still truncated"></figure>
+</article>
+
+<article id="f21" data-sev="Low" data-page="/hire step 1">
+<h2>21. The bounty title silently stops at 80 characters</h2>
+<div class="meta">Page: Post Bounty (<code>/hire</code>), title field · viewport 1022 × 729</div>
+<h3>Steps</h3>
+<ol><li>Click Post Bounty.</li><li>Type or paste a title longer than 80 characters.</li></ol>
+<h3>What looks wrong</h3>
+<p>The text simply stops in the middle of a word (“…wrapping_behavio”). There is no character counter, no hint of the limit and no message, so the cut is easy to miss.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Show a counter such as “72/80” near the field, and a short message once the limit is reached.</p>
+<figure><img src="img/21-title-cap.png" alt="Title cut at 80 characters"></figure>
+</article>
+
+<article id="f22" data-sev="Low" data-page="/hire vs profile">
+<h2>22. Post Bounty shows your handle where the rest of the app shows your name</h2>
+<div class="meta">Pages: Post Bounty (<code>/hire</code>) vs your profile and the account menu</div>
+<h3>Steps</h3>
+<ol><li>Set a display name in Settings → Profile (e.g. “Edk”).</li><li>Open Post Bounty and look at the author line above the title.</li></ol>
+<h3>What looks wrong</h3>
+<p>The composer shows the raw handle “edkbuilds7319”, while the profile header, the account menu and the sidebar show the display name “Edk”.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Use the same author component, with name first and handle second, in the composer.</p>
+<figure><img src="img/22-name-vs-handle.png" alt="Handle vs name"></figure>
+</article>
+
+<article id="f23" data-sev="Medium" data-page="/hire step 3 (Crypto)">
+<h2>23. Typed escrow decimals look like placeholder text, and the error sits above an unhighlighted field</h2>
+<div class="meta">Page: Post Bounty → step 3 → Payment Method: Crypto (USDC) → Escrow Amount</div>
+<h3>Steps</h3>
+<ol><li>In step 3 choose Crypto, then type 0.05 in Escrow Amount and press Tab.</li></ol>
+<h3>What looks wrong</h3>
+<p>The value renders as a black “0” followed by a light-grey “.05”, the same grey as the placeholder, so it looks as if the decimals were never typed. The error “Reward must be at least $1” replaces the helper text above the field in small red type, and the field itself gets no error state.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Render the whole typed value in the normal text colour. Put the error under the field and give the field a red border while it is invalid.</p>
+<figure><img src="img/23-escrow-input.png" alt="Escrow input"></figure>
+</article>
+
+<article id="f24" data-sev="Low" data-page="/hire step 3 date picker">
+<h2>24. The deadline date picker ignores the locale and greys out today</h2>
+<div class="meta">Page: Post Bounty → step 3 → Deadline → “Due January 2, 2027” · browser locale es-ES</div>
+<h3>Steps</h3>
+<ol><li>Open the deadline picker in step 3.</li></ol>
+<h3>What looks wrong</h3>
+<p>Amounts on the same page use the es-ES decimal comma, but the calendar is in English with weeks starting on Sunday. Today (19 December) has a highlighted cell but greyed-out text, so it looks both selected and disabled. The picker also opens on December even though the chosen date is in January, which then appears as an out-of-month black cell. In the same step, the wallet dropdown shows “($0.00)” while the wallet page shows “$0,00”.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Format the calendar with the same locale as the rest of the UI. Give today a clear, enabled style (or a “today” label if it can’t be picked), and open the picker on the month of the selected date.</p>
+<figure><img src="img/24-date-picker.png" alt="Date picker"></figure>
+</article>
+
+<article id="f25" data-sev="Medium" data-page="Settings → Subscription, plans">
+<h2>25. An unverified account shows a green verified badge on its avatar</h2>
+<div class="meta">Pages: <code>/account/subscription</code> and View plans · account with no subscription and no identity verification</div>
+<h3>Steps</h3>
+<ol><li>On a fresh account, open Settings → Subscription.</li><li>Click View plans.</li></ol>
+<h3>What looks wrong</h3>
+<p>Next to “No active subscription” the avatar carries a green check badge, the same visual language as the verified badges on creators. It appears again, bigger, on the plans screen, so the user looks verified when they are not.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Show the badge only for verified or subscribed accounts, or use a neutral “not verified” icon on these screens.</p>
+<figure><img src="img/25-verified-badge.png" alt="Verified badge on unverified account"></figure>
+</article>
+
+<article id="f26" data-sev="Low" data-page="View plans">
+<h2>26. The plans screen has spacing and wording slips and different tick icons</h2>
+<div class="meta">Page: Settings → Subscription → View plans</div>
+<h3>Steps</h3>
+<ol><li>Open View plans.</li><li>Look at the Annual toggle, the Plus feature list and the Pro feature list.</li></ol>
+<h3>What looks wrong</h3>
+<p>The toggle reads “( Save 33% )”, with spaces inside the parentheses. The Pro list says “Everything in plus” in lowercase although the plan is “Plus”. The feature ticks are black filled circles here but green outline ticks on the Subscription page just before.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Use “(Save 33%)”, write “Everything in Plus”, and reuse the green tick icon from the Subscription page.</p>
+<figure><img src="img/26-plans-copy.png" alt="Plans copy"></figure>
+</article>
+
+<article id="f27" data-sev="Low" data-page="Profile, bounty page, search">
+<h2>27. The same actions use different button styles on different pages</h2>
+<div class="meta">Pages: <code>/gibwork</code> profile, bounty page, bounty Activity tab, <code>/search</code></div>
+<h3>Steps</h3>
+<ol><li>Compare the “Message” button on the @gibwork profile with the one on any bounty page.</li><li>Compare “View more” in a bounty’s Activity tab with “View more” on the search results page.</li></ol>
+<h3>What looks wrong</h3>
+<p>“Message” is a filled green button on the profile but a grey pill on the bounty page. “View more” is a full-width grey bar in Activity but a small outlined pill in search.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Pick one style per action (for example, secondary grey pill for “Message” and outlined pill for “View more”) and reuse it everywhere.</p>
+<figure><img src="img/27-button-styles.png" alt="Button styles"></figure>
+</article>
+
+<article id="f28" data-sev="Low" data-page="/&lt;user&gt; profile activity">
+<h2>28. Profile activity dividers line up with neither the card nor the text</h2>
+<div class="meta">Page: <code>https://gib.work/gibwork</code> → Activity</div>
+<h3>Steps</h3>
+<ol><li>Open any profile with activity and look at the lines between entries.</li></ol>
+<h3>What looks wrong</h3>
+<p>The card edge is at 25 px and the text starts at 45 px, but the dividers start at 37 px. On the right they stop at 977 px while the card ends at 989 px. The lines look slightly off on both sides.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Inset the dividers to the text column (45 px) on both sides, or run them full-bleed to the card edges.</p>
+<figure><img src="img/28-profile-dividers.png" alt="Profile dividers"></figure>
+</article>
+
+<article id="f29" data-sev="Low" data-page="/referrals">
+<h2>29. The Referrals page is narrower than every other page</h2>
+<div class="meta">Page: <code>https://gib.work/referrals</code> · viewport 1022 px</div>
+<h3>Steps</h3>
+<ol><li>Open Referrals from the account menu and compare its left edge with the logo and with any other page.</li></ol>
+<h3>What looks wrong</h3>
+<p>Content on every other page starts at 24 px, in line with the logo. The Referrals card starts at 71 px and ends 71 px early on the right, so it looks misaligned with the header.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Use the same page container (max-width and padding) as the other pages.</p>
+<figure><img src="img/29-referrals-width.png" alt="Referrals width"></figure>
+</article>
+
+<article id="f30" data-sev="Low" data-page="/bounties, /submissions">
+<h2>30. “Bounties” and “Submissions” pages have no title</h2>
+<div class="meta">Pages: account menu → Bounties (<code>/bounties</code>) and Submissions (<code>/submissions</code>)</div>
+<h3>Steps</h3>
+<ol><li>Open Bounties, then Submissions, from the account menu.</li></ol>
+<h3>What looks wrong</h3>
+<p>Both pages show only filter pills and an empty-state card. Nothing on screen says which list you are looking at, and the two pages look almost identical.</p>
+<h3>Suggested fix</h3>
+<p class="fix">Add a page heading (“My bounties”, “My submissions”) on the left of the filter row.</p>
+<figure><img src="img/30-no-titles.png" alt="No page titles"></figure>
 </article>
 
 <footer>Report by Edk · Every finding reproduced by hand on 18–19 Dec 2026 · Full-resolution PNGs are in <code>/img</code>.</footer>
