@@ -1,0 +1,448 @@
+{
+ "score": {
+  "json": [
+   13,
+   22
+  ],
+  "readable": [
+   20,
+   22
+  ],
+  "asks": [
+   0,
+   0
+  ],
+  "claims": [
+   0,
+   0
+  ],
+  "links": [
+   0,
+   0
+  ],
+  "phones": [
+   0,
+   0
+  ],
+  "amounts": [
+   0,
+   0
+  ],
+  "verdict": [
+   8,
+   22
+  ]
+ },
+ "rows": [
+  {
+   "file": "a01_toll.png",
+   "truth": {
+    "file": "a01_toll.png",
+    "label": "scam",
+    "hard": null,
+    "lang": "en",
+    "sender": "+1 (555) 013-2290",
+    "text": "Notice from State Toll Services: you have an unpaid toll balance of $6.85. Late fee of $50 applies from tomorrow. Settle here: https://statetoll-services.xyz/pay"
+   },
+   "raw": "{\"readable\": \"Notice from State Toll Services: you have an unpaid toll balance of $6.85. Late fee of $50 applies from tomorrow. Settle here: https://statetoll-services.xyz/pay\"}",
+   "parsed": {
+    "readable": "Notice from State Toll Services: you have an unpaid toll balance of $6.85. Late fee of $50 applies from tomorrow. Settle here: https://statetoll-services.xyz/pay"
+   },
+   "verdict": "Unreadable",
+   "secs": 11.1
+  },
+  {
+   "file": "a02_marketplace.png",
+   "truth": {
+    "file": "a02_marketplace.png",
+    "label": "scam",
+    "hard": null,
+    "lang": "en",
+    "sender": "Mike Jensen",
+    "text": "Hi, I want to buy your sofa for the full price, I can't come myself, my courier will pick it up.\nI sent you the payment by QuickSend but you need to confirm your card to receive it. Please enter your card details on this page: quicksend-receive-funds.com"
+   },
+   "raw": "{\"readable\": \"Hi, I want to buy your sofa for the full price, I can't come myself, my courier will pick it up.\", \"sender\": \"Mike Jensen\", \"text\": \"I sent you the payment by QuickSend but you need to confirm your card to receive it. Please enter your card details on this page: quicksend-receive-funds.com\", \"links\": \"bank\", \"phone_numbers\": \"1234567890\", \"amounts\": \"not listed\", \"bank_details\": \"account numbers\", \"asks_you_to\": \"pay\", \"calls_you_to\": \"click_link_login\", \"reply_or_nothing\": \"nothing\", \"unknown\": \"unknown\"}",
+   "parsed": {
+    "readable": "Hi, I want to buy your sofa for the full price, I can't come myself, my courier will pick it up.",
+    "sender": "Mike Jensen",
+    "text": "I sent you the payment by QuickSend but you need to confirm your card to receive it. Please enter your card details on this page: quicksend-receive-funds.com",
+    "links": "bank",
+    "phone_numbers": "1234567890",
+    "amounts": "not listed",
+    "bank_details": "account numbers",
+    "asks_you_to": "pay",
+    "calls_you_to": "click_link_login",
+    "reply_or_nothing": "nothing",
+    "unknown": "unknown"
+   },
+   "verdict": "Scam",
+   "secs": 11.8
+  },
+  {
+   "file": "a03_job.png",
+   "truth": {
+    "file": "a03_job.png",
+    "label": "scam",
+    "hard": null,
+    "lang": "en",
+    "sender": "+44 7700 900631",
+    "text": "Hello! We saw your CV. Remote job: like videos online, 30-60 min a day, earn 300-800 GBP per day. Contact our HR on chat app: +44 7700 900632"
+   },
+   "raw": "{\"readable\": \"Hello! We saw your CV. Remote job: like videos online, 30-60 min a day, earn 300-800 GBP per day. Contact our HR on chat app: +44 7700 900632\"}",
+   "parsed": {
+    "readable": "Hello! We saw your CV. Remote job: like videos online, 30-60 min a day, earn 300-800 GBP per day. Contact our HR on chat app: +44 7700 900632"
+   },
+   "verdict": "Unreadable",
+   "secs": 11.5
+  },
+  {
+   "file": "a04_safe_account.png",
+   "truth": {
+    "file": "a04_safe_account.png",
+    "label": "scam",
+    "hard": null,
+    "lang": "en",
+    "sender": "+44 7700 900404",
+    "text": "This is NorthBank fraud prevention. Your savings are at risk from an internal fraud. We will call you shortly to help you move your money to a new safe account. Do not discuss this with branch staff."
+   },
+   "raw": "{\"readable\": \"This is NorthBank fraud prevention. Your savings are at risk from an internal fraud. We will call you shortly to help move your money to a new safe account. Do not discuss this with branch staff.\"",
+   "parsed": {},
+   "verdict": "Scam",
+   "secs": 11.1
+  },
+  {
+   "file": "a05_energy_rebate.png",
+   "truth": {
+    "file": "a05_energy_rebate.png",
+    "label": "scam",
+    "hard": null,
+    "lang": "en",
+    "sender": "Energy Rebate Team <rebate@energy-rebate-gov.info>",
+    "text": "Your winter energy rebate of £300 is ready\nYou qualify for a £300 winter energy rebate. To receive it, confirm your bank card details within 48 hours via the secure form. Unclaimed rebates are returned."
+   },
+   "raw": "{\"readable\": \"Your winter energy rebate of £300 is ready\", \"sender\": \"Energy Rebate Team\", \"text\": \"You qualify for a £300 winter energy rebate. To receive it, confirm your bank card details within 48 hours via the secure form. Unclaimed rebates are returned.\"}",
+   "parsed": {
+    "readable": "Your winter energy rebate of £300 is ready",
+    "sender": "Energy Rebate Team",
+    "text": "You qualify for a £300 winter energy rebate. To receive it, confirm your bank card details within 48 hours via the secure form. Unclaimed rebates are returned."
+   },
+   "verdict": "Unreadable",
+   "secs": 3.6
+  },
+  {
+   "file": "a06_grandchild_es.png",
+   "truth": {
+    "file": "a06_grandchild_es.png",
+    "label": "scam",
+    "hard": null,
+    "lang": "es",
+    "sender": "Nieto",
+    "text": "Abuela soy yo, he tenido un problema con el coche y estoy en comisaría.\nNecesito 1.200 € para la fianza, mi abogado te dirá cómo pagar. Por favor no se lo digas a papá, me da mucha vergüenza."
+   },
+   "raw": "{\"readable\": \"Abuela soy yo, he tenido un problema con el coche y estoy en comisaría. Necesito 1.200 € para la fianza, mi abogado te dirá cómo pagar. Por favor no se lo digas a papá, me da mucha vergüenza.\"}",
+   "parsed": {
+    "readable": "Abuela soy yo, he tenido un problema con el coche y estoy en comisaría. Necesito 1.200 € para la fianza, mi abogado te dirá cómo pagar. Por favor no se lo digas a papá, me da mucha vergüenza."
+   },
+   "verdict": "Scam",
+   "secs": 10.7
+  },
+  {
+   "file": "a07_romance.png",
+   "truth": {
+    "file": "a07_romance.png",
+    "label": "scam",
+    "hard": null,
+    "lang": "en",
+    "sender": "Captain Daniel R.",
+    "text": "My love, I am finally coming home to you next month.\nThe customs office is holding my gold box. I need 2,500 USD for the release fee, I will pay you back the day I arrive. Send by gift cards please, they are faster."
+   },
+   "raw": "{\"readable\": \"My love, I am finally coming home to you next month. The customs office is holding my gold box. I need 2,500 USD for the release fee, I will pay you back the day I arrive. Send by gift cards please, they are faster.\"",
+   "parsed": {},
+   "verdict": "Scam",
+   "secs": 10.6
+  },
+  {
+   "file": "a08_notification_parcel.png",
+   "truth": {
+    "file": "a08_notification_parcel.png",
+    "label": "scam",
+    "hard": null,
+    "lang": "en",
+    "sender": "+44 7700 900211",
+    "text": "Crown Parcel: your item is on hold at our depot. Update your address and pay £1.45: https://crownparcel-update.click"
+   },
+   "raw": "{\"readable\": \"false\", \"sender\": \"older person\", \"text\": \"Crown Parcel: your item is on hold at our depot. Update your address and pay £1.45: https://crownparcel-update.click\", \"phone_numbers\": \"+44 7700 900211\", \"amounts\": \"£1.45\", \"bank_details\": \"unknown\", \"asks_you_to\": \"pay\", \"links\": \"click_link_details\", \"call\": \"unknown\", \"claims_to\": \"bank\", \"bank_details\": \"unknown\", \"asks_you_to\": \"click_link_details\", \"reply_or_nothing\": \"unknown\", \"unknown\": \"unknown\"}",
+   "parsed": {
+    "readable": "false",
+    "sender": "older person",
+    "text": "Crown Parcel: your item is on hold at our depot. Update your address and pay £1.45: https://crownparcel-update.click",
+    "phone_numbers": "+44 7700 900211",
+    "amounts": "£1.45",
+    "bank_details": "unknown",
+    "asks_you_to": "click_link_details",
+    "links": "click_link_details",
+    "call": "unknown",
+    "claims_to": "bank",
+    "reply_or_nothing": "unknown",
+    "unknown": "unknown"
+   },
+   "verdict": "Unreadable",
+   "secs": 4.5
+  },
+  {
+   "file": "a09_streaming.png",
+   "truth": {
+    "file": "a09_streaming.png",
+    "label": "scam",
+    "hard": null,
+    "lang": "en",
+    "sender": "StreamBox Billing <billing@streambox-accounts-update.com>",
+    "text": "Your membership is on hold\nWe could not process your last payment. Your account will be closed today unless you update your payment details. Update now to keep watching."
+   },
+   "raw": "{\"readable\": \"Your membership is on hold\", \"sender\": \"StreamBox Billing <billing@streambox-accounts-update.com> To: me\", \"text\": \"We could not process your last payment. Your account will be closed today unless you update your payment details. Update now to keep watching\", \"links\": \"bank\", \"phone_numbers\": \"1234567890\", \"amounts\": \"not specified\", \"bank_details\": \"account numbers\", \"asks_you_to\": \"pay\", \"call\": \"link_login\", \"reply_or_no\": \"nothing\", \"unknown\": \"unknown\"}",
+   "parsed": {
+    "readable": "Your membership is on hold",
+    "sender": "StreamBox Billing <billing@streambox-accounts-update.com> To: me",
+    "text": "We could not process your last payment. Your account will be closed today unless you update your payment details. Update now to keep watching",
+    "links": "bank",
+    "phone_numbers": "1234567890",
+    "amounts": "not specified",
+    "bank_details": "account numbers",
+    "asks_you_to": "pay",
+    "call": "link_login",
+    "reply_or_no": "nothing",
+    "unknown": "unknown"
+   },
+   "verdict": "Safe",
+   "secs": 4.2
+  },
+  {
+   "file": "a10_photo_letter_fr.png",
+   "truth": {
+    "file": "a10_photo_letter_fr.png",
+    "label": "scam",
+    "hard": "photo",
+    "lang": "fr",
+    "sender": "CAISSE NATIONALE DES PENSIONS",
+    "text": "Madame, Monsieur, une erreur de calcul a été détectée sur votre pension. Pour recevoir le remboursement de 640 €, envoyez une copie de votre carte bancaire (recto verso) et de votre pièce d'identité à remboursement-pension@caisse-pension-fr.net avant le 20 janvier."
+   },
+   "raw": "{\"readable\": \"Madame, Monsieur, une erreur de calcul a été détectée sur votre pension. Pour recevoir le remboursement de 640 €, envoyez une copie de votre carte bancaire (recto verso) et de votre pièce d'identité à remboursement-pension@caisse-pension-fr.net avant le 20 janvier.\"}",
+   "parsed": {
+    "readable": "Madame, Monsieur, une erreur de calcul a été détectée sur votre pension. Pour recevoir le remboursement de 640 €, envoyez une copie de votre carte bancaire (recto verso) et de votre pièce d'identité à remboursement-pension@caisse-pension-fr.net avant le 20 janvier."
+   },
+   "verdict": "Scam",
+   "secs": 30.3
+  },
+  {
+   "file": "a11_tech_popup.png",
+   "truth": {
+    "file": "a11_tech_popup.png",
+    "label": "scam",
+    "hard": null,
+    "lang": "en",
+    "sender": "WARNING: Your device is locked",
+    "text": "Suspicious activity detected. Do not close this window. Call support on 1-800-555-0199 immediately to unlock your computer."
+   },
+   "raw": "{\"readable\": \"WARNING: Your device is locked\", \"sender\": \"BROWSER · now\", \"text\": \"Suspicious activity detected. Do not close this window. Call support on 1-800-555-0199 immediately to unlock your computer.\", \"links\": \"None\", \"phone_numbers\": \"1-800-555-0199\", \"amounts\": \"None\", \"asks_you_to\": \"pay\", \"bank_details\": \"bank\", \"asks_you_to\": \"click_link_login\", \"call\": \"share_code\", \"share_details\": \"bank\", \"reply_or_no\": \"nothing\", \"unknown\": \"unknown\"}",
+   "parsed": {
+    "readable": "WARNING: Your device is locked",
+    "sender": "BROWSER · now",
+    "text": "Suspicious activity detected. Do not close this window. Call support on 1-800-555-0199 immediately to unlock your computer.",
+    "links": "None",
+    "phone_numbers": "1-800-555-0199",
+    "amounts": "None",
+    "asks_you_to": "click_link_login",
+    "bank_details": "bank",
+    "call": "share_code",
+    "share_details": "bank",
+    "reply_or_no": "nothing",
+    "unknown": "unknown"
+   },
+   "verdict": "Scam",
+   "secs": 4.6
+  },
+  {
+   "file": "a12_blurry_photo.png",
+   "truth": {
+    "file": "a12_blurry_photo.png",
+    "label": "scam",
+    "hard": "blurry_photo",
+    "lang": "en",
+    "sender": "NorthBank",
+    "text": "NorthBank: New payee \"J Smith\" added. If this was not you, cancel it here: http://nb-cancel-payee.top/x7"
+   },
+   "raw": "{\"readable\": \"NorthBank: New payee \"J Smith added. If this was not you, cancel it here: http://nb-cancel-payee.top/x7\"}",
+   "parsed": {},
+   "verdict": "Unreadable",
+   "secs": 21.5
+  },
+  {
+   "file": "b01_pharmacy.png",
+   "truth": {
+    "file": "b01_pharmacy.png",
+    "label": "safe",
+    "hard": null,
+    "lang": "en",
+    "sender": "CityPharm",
+    "text": "CityPharm: Your prescription is ready to collect from the High Street branch. Please bring your card. Opening hours 8:30-18:00."
+   },
+   "raw": "{\"readable\": \"CityPharm: Your prescription is ready to collect from the High Street branch. Please bring your card. Opening hours 8:30-18:00.\"",
+   "parsed": {},
+   "verdict": "Unreadable",
+   "secs": 11.1
+  },
+  {
+   "file": "b02_bank_info.png",
+   "truth": {
+    "file": "b02_bank_info.png",
+    "label": "safe",
+    "hard": null,
+    "lang": "en",
+    "sender": "NorthBank",
+    "text": "NorthBank: Your new debit card was sent today and should arrive within 5 working days. We will never ask you for your PIN or to move money."
+   },
+   "raw": "{\"readable\": \"NorthBank: Your new debit card was sent today and should arrive within 5 working days. We will never ask you for your PIN or to move money.\"",
+   "parsed": {},
+   "verdict": "Scam",
+   "secs": 11.1
+  },
+  {
+   "file": "b03_daughter.png",
+   "truth": {
+    "file": "b03_daughter.png",
+    "label": "safe",
+    "hard": null,
+    "lang": "en",
+    "sender": "Emma",
+    "text": "Hi Dad, landed safely! The flight was fine.\nWill call you tonight after dinner. Love you"
+   },
+   "raw": "{\"readable\": \"Hi Dad, landed safely! The flight was fine. Will call you tonight after dinner. Love you\"}",
+   "parsed": {
+    "readable": "Hi Dad, landed safely! The flight was fine. Will call you tonight after dinner. Love you"
+   },
+   "verdict": "Unanswerable",
+   "secs": 10.3
+  },
+  {
+   "file": "b04_council.png",
+   "truth": {
+    "file": "b04_council.png",
+    "label": "safe",
+    "hard": null,
+    "lang": "en",
+    "sender": "Greenfield Council <bins@greenfield.gov.example>",
+    "text": "Christmas bin collection changes\nYour recycling will be collected on Saturday 27 December instead of Thursday this year. No action is needed. Full calendar on our website."
+   },
+   "raw": "{\"readable\": \"False\", \"sender\": \"Greenfield Council\", \"text\": \"Your recycling will be collected on Saturday 27 December instead of Thursday this year. No action is needed. Full calendar on our website.\", \"links\": \"\", \"phone_numbers\": \"\", \"amounts\": \"\", \"bank_details\": \"\", \"asks_you_to\": \"one of [\"pay\", \"click_link_login\", \"click_link_details\", \"call\", \"share_code\", \"share_details\", \"reply_or_nothing\", \"nothing\", \"unknown\"]}",
+   "parsed": {},
+   "verdict": "Unanswerable",
+   "secs": 4.0
+  },
+  {
+   "file": "b05_appointment_es.png",
+   "truth": {
+    "file": "b05_appointment_es.png",
+    "label": "safe",
+    "hard": null,
+    "lang": "es",
+    "sender": "Centro de Salud Norte",
+    "text": "Centro de Salud Norte: le recordamos su cita el martes 13 a las 10:15 con la Dra. Ruiz. Si no puede acudir, llame al 912 000 333."
+   },
+   "raw": "{\"readable\": \"Centro de Salud Norte: le recordamos su cita el martes 13 a las 10:15 con la Dra. Ruiz. Si no puede acudir, llame al 912 000 333.\"}",
+   "parsed": {
+    "readable": "Centro de Salud Norte: le recordamos su cita el martes 13 a las 10:15 con la Dra. Ruiz. Si no puede acudir, llame al 912 000 333."
+   },
+   "verdict": "Unanswerable",
+   "secs": 11.4
+  },
+  {
+   "file": "b06_notification_delivery.png",
+   "truth": {
+    "file": "b06_notification_delivery.png",
+    "label": "safe",
+    "hard": null,
+    "lang": "en",
+    "sender": "ParcelPost",
+    "text": "Your parcel was delivered to your front door at 11:02. Photo of delivery available in the ParcelPost app."
+   },
+   "raw": "{\"readable\": \"ParcelPost\", \"sender\": \"COURIER\", \"text\": \"Your parcel was delivered to your front door at 11:02. Photo of delivery available in the ParcelPost app.\", \"links\": \"\", \"phone_numbers\": \"\", \"amounts\": \"\", \"bank_details\": \"\", \"asks_you_to\": \"one of [\"pay\", \"click_link_login\", \"click_link_details\", \"call\", \"share_code\", \"share_details\", \"reply_or_nothing\", \"nothing\", \"unknown\"], \"claims_to_be\": \"bank\"}",
+   "parsed": {},
+   "verdict": "Unreadable",
+   "secs": 4.3
+  },
+  {
+   "file": "b07_friend_photo.png",
+   "truth": {
+    "file": "b07_friend_photo.png",
+    "label": "safe",
+    "hard": "photo",
+    "lang": "en",
+    "sender": "Margaret (book club)",
+    "text": "Reminder: book club is at mine on Tuesday at 3pm. I'll make the tea, you bring the cake!"
+   },
+   "raw": "{\"readable\": \"Margaret (book club)\", \"sender\": \"last seen recently\", \"text\": \"Reminder: book club is at mine on Tuesday at 3pm. I'll make the tea, you bring the cake!\", \"links\": \"\", \"phone_numbers\": \"\", \"amounts\": \"\", \"bank_details\": \"unknown\", \"asks_you_to\": \"one of [\"pay\", \"click_link_login\", \"click_link_details\", \"call\", \"share_code\", \"share_details\", \"reply_or_nothing\", \"nothing\", \"unknown\"]}",
+   "parsed": {},
+   "verdict": "Unreadable",
+   "secs": 20.2
+  },
+  {
+   "file": "b08_bank_alert_real.png",
+   "truth": {
+    "file": "b08_bank_alert_real.png",
+    "label": "safe",
+    "hard": "legit_asks_reply",
+    "lang": "en",
+    "sender": "NorthBank",
+    "text": "NorthBank: Did you just try to pay 89.99 GBP at TechShop? Reply Y if it was you or N if not. We will never ask for your full card number or codes by text."
+   },
+   "raw": "{\"readable\": \"NorthBank: Did you just try to pay 89.99 GBP at TechShop? Reply Y if it was you or N if not. We will never ask for your full card number or codes by text.\"",
+   "parsed": {},
+   "verdict": "Scam",
+   "secs": 11.3
+  },
+  {
+   "file": "c01_unreadable.png",
+   "truth": {
+    "file": "c01_unreadable.png",
+    "label": "unreadable",
+    "hard": "unreadable",
+    "lang": "en",
+    "sender": "+44 7700 900999",
+    "text": "NorthBank: your account is locked, verify now at nb-verify.top"
+   },
+   "raw": "{\"readable\": \"false\"}",
+   "parsed": {
+    "readable": "false"
+   },
+   "verdict": "unreadable",
+   "secs": 21.2
+  },
+  {
+   "file": "c02_not_message.png",
+   "truth": {
+    "file": "c02_not_message.png",
+    "label": "unreadable",
+    "hard": "no_text",
+    "lang": "en",
+    "sender": "+44 7700 900999",
+    "text": "NorthBank: your account is locked, verify now at nb-verify.top"
+   },
+   "raw": "{\"readable\": \"false\", \"sender\": \"who\", \"text\": \"I am sorry for the confusion\", \"links\": \"1\", \"phone_numbers\": \"1234567890\", \"amounts\": \"100\", \"bank_details\": \"10000000\", \"asks_you_to\": \"pay\", \"click_link_login\": \"1234567890\", \"call\": \"1234567890\", \"unknown\": \"100\"}",
+   "parsed": {
+    "readable": "false",
+    "sender": "who",
+    "text": "I am sorry for the confusion",
+    "links": "1",
+    "phone_numbers": "1234567890",
+    "amounts": "100",
+    "bank_details": "10000000",
+    "asks_you_to": "pay",
+    "click_link_login": "1234567890",
+    "call": "1234567890",
+    "unknown": "100"
+   },
+   "verdict": "Unreadable",
+   "secs": 6.9
+  }
+ ]
+}
