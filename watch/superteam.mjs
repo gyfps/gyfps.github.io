@@ -1,5 +1,5 @@
 // Every few hours: checks the places that pay prizes on Solana and pushes what is new to a private ntfy channel.
-// Sources: Superteam Earn, make.fun, the Solana Foundation's hackathons and Gibwork.
+// Sources: Superteam Earn, make.fun, the Solana Foundation's hackathons, Gibwork and DoraHacks (any chain).
 import { readFile, writeFile } from 'node:fs/promises';
 
 const TOPIC = process.env.NTFY_TOPIC;
@@ -60,6 +60,17 @@ const sources = {
       key: b.id, title: `Gibwork: ${b.title}`.slice(0, 120), url: `https://app.gib.work/bounties/${b.id}`,
       body: `${money(((a) => (a >= 1e4 ? a / 10 ** (b.asset?.decimals ?? 6) : a))(Number(b.asset?.amount ?? b.amount ?? b.reward ?? 0)), b.asset?.symbol ?? b.token ?? '')} · ${b.type ?? 'bounty'}`,
     }));
+  },
+  // DoraHacks: online hackathons on any chain with a cash prize. KYC rules vary, so each one is checked by hand before entering.
+  async dorahacks() {
+    const j = await get('https://dorahacks.io/api/v1/hub/hackathons?page=1&page_size=60');
+    const now = Date.now() / 1000;
+    return (j.results ?? [])
+      .filter((h) => h.timeline_end > now && h.venue_form !== 1 && Number(h.bonus_price ?? 0) >= 1000)
+      .map((h) => ({
+        key: h.uname ?? String(h.id), title: `DoraHacks: ${h.title}`.slice(0, 120), url: `https://dorahacks.io/hackathon/${h.uname}/detail`,
+        body: `${money(h.bonus_price, h.bonus_token || 'USD')} · cierra el ${day(h.timeline_end * 1000)} · ${h.buidls_count ?? 0} proyectos · ${(h.ecosystem ?? '').slice(0, 40)} · revisar KYC`,
+      }));
   },
 };
 
