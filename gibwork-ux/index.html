@@ -50,6 +50,7 @@
   <div><b>Also checked</b>1024 × 457 and 1022 × 642</div>
   <div><b>Browser locale</b>es-ES (relevant to #2)</div>
   <div><b>Tested</b>18–19 Dec 2026, signed in</div>
+  <div><b>Account</b>Fresh test account, no wallet</div>
 </div>
 
 <p class="dl">Also available as a spreadsheet: <a href="findings.csv" download>findings.csv</a> (one row per finding, with page, steps, severity and screenshot links).</p>
@@ -260,8 +261,9 @@
   document.querySelectorAll('article').forEach(a => {
     const tr = document.createElement('tr');
     const t = a.querySelector('h2').textContent.replace(/^\d+\.\s*/, '');
-    tr.innerHTML = `<td>${a.id.slice(1)}</td><td><a href="#${a.id}"></a></td><td>${a.dataset.page}</td><td><span class="sev ${a.dataset.sev}">${a.dataset.sev}</span></td>`;
+    tr.innerHTML = `<td>${a.id.slice(1)}</td><td><a href="#${a.id}"></a></td><td class="pg"></td><td><span class="sev ${a.dataset.sev}">${a.dataset.sev}</span></td>`;
     tr.querySelector('a').textContent = t;
+    tr.querySelector('.pg').textContent = a.dataset.page;
     tb.appendChild(tr);
   });
 </script>
