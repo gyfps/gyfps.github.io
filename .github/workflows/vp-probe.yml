@@ -1,0 +1,29 @@
+name: vp-probe
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        model: [qvac/VisionPsy2-850M, qvac/VisionPsy2-490M]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch torchvision && pip install --quiet "transformers>=5.9" accelerate pillow
+      - run: python vp-probe/probe.py
+        env: { MODEL: '${{ matrix.model }}' }
+      - name: Push results to branch vp-probe-out
+        run: |
+          f=$(ls vp-probe/results-*.md)
+          git config user.name probe && git config user.email probe@users.noreply.github.com
+          for i in 1 2 3 4 5; do
+            git fetch origin vp-probe-out 2>/dev/null && git checkout -B out origin/vp-probe-out || git checkout --orphan out
+            git rm -rq --cached . 2>/dev/null || true
+            cp "$f" /tmp/r.md; git clean -fdq -e vp-probe; mkdir -p r; cp /tmp/r.md "r/$(basename $f)"
+            git add r && git commit -qm "probe ${{ matrix.model }}" && git push origin out:vp-probe-out && break
+            sleep $((RANDOM % 10 + 5))
+          done
